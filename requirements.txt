@@ -1,0 +1,7 @@
+numpy>=1.26,<3
+cryptography>=44,<51
+opencv-python-headless>=4.12,<6
+pillow>=10,<14
+qrcode==8.2
+scipy>=1.11,<2
+torch>=2.8,<3
