@@ -1,0 +1,3 @@
+-r requirements-service.txt
+cryptography>=44,<51
+httpx>=0.27,<1
