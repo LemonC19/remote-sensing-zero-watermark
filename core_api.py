@@ -9,9 +9,7 @@ from fastapi import FastAPI, HTTPException
 import torch
 
 from round2 import SSCD
-from stateless_core import (
-    ExtractRequest, ExtractResponse, VerifyRequest, VerifyResponse, extract_features, verify_features,
-)
+from stateless_core import ExtractRequest, ExtractResponse, extract_features
 from watermark import sha256
 
 
@@ -31,7 +29,7 @@ app = FastAPI(title="Stateless zero-watermark core", version="1.1.0", lifespan=l
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "algorithm": "dct-sift-v1"}
+    return {"status": "ok", "algorithm": "image-features-v1"}
 
 
 @app.post("/v1/extract", response_model=ExtractResponse)
@@ -39,13 +37,5 @@ def extract(request: ExtractRequest):
     try:
         with app.state.inference_lock:
             return extract_features(request, app.state.encoder, app.state.model_sha256)
-    except (ValueError, cv2.error) as exc:
-        raise HTTPException(status_code=422, detail=str(exc)) from exc
-
-
-@app.post("/v1/verify", response_model=VerifyResponse)
-def verify(request: VerifyRequest):
-    try:
-        return verify_features(request)
     except (ValueError, cv2.error) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc

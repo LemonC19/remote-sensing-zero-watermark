@@ -76,18 +76,35 @@ def fingerprint_windows(gray, regions, side, affine=IDENTITY):
     return np.stack([dct_hash(patch) for patch in patches]), visible
 
 
-def prepare_registration(image, key, digest, policy, encoder=None):
+@dataclass(frozen=True)
+class ImageFeatures:
+    projection: np.ndarray
+    regions: np.ndarray
+    points: np.ndarray
+    sift_descriptors: np.ndarray
+    fingerprints: np.ndarray
+    sscd_vectors: np.ndarray
+
+
+def prepare_image_features(image, side=128, encoder=None):
     gray, projection = principal_component(image)
     regions = registered_regions(gray, "grid", 15)
-    fingerprints, visible = fingerprint_windows(gray, regions, policy.side)
+    fingerprints, visible = fingerprint_windows(gray, regions, side)
     if not len(visible):
-        raise ValueError("No usable grid windows in the original image.")
+        raise ValueError("No usable grid windows in the image.")
     points, descriptors = sift(gray, MAX_FEATURES)
     vectors = encoder(list(gallery_tiles(image))) if encoder else np.empty((0, 512), dtype=np.float32)
-    return Registration(*key, digest, projection, regions[visible],
-                        np.float32([p.pt for p in points]).reshape(-1, 2),
-                        descriptors if descriptors is not None else np.empty((0, 128), dtype=np.float32),
-                        fingerprints ^ payload(key), vectors)
+    return ImageFeatures(
+        projection, regions[visible], np.float32([p.pt for p in points]).reshape(-1, 2),
+        descriptors if descriptors is not None else np.empty((0, 128), dtype=np.float32),
+        fingerprints, vectors)
+
+
+def prepare_registration(image, key, digest, policy, encoder=None):
+    features = prepare_image_features(image, policy.side, encoder)
+    return Registration(
+        *key, digest, features.projection, features.regions, features.points,
+        features.sift_descriptors, features.fingerprints ^ payload(key), features.sscd_vectors)
 
 
 def estimate_geometry(record, gray, retry_small):
