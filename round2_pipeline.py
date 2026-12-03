@@ -9,11 +9,11 @@ from zlib import crc32
 import cv2
 import numpy as np
 
+from image_features import MAX_FEATURES
 from round2 import CASES, dct_hash, registered_regions, transformed
 from run import write_csv
 from watermark import IDENTITY, load_image, locate_query, principal_component, region_patches, sift
 
-MAX_FEATURES = 1000
 SIDE = 64
 
 

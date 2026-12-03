@@ -1,0 +1,11 @@
+{
+  "platform": "linux/amd64",
+  "emulated_on": "Apple Silicon",
+  "seconds": 5.718898499995703,
+  "descriptor_shape": [
+    19,
+    512
+  ],
+  "image_sha256": "ce8876d9d292c3165e7764d4851a9c2a11f23b968001dce18c8969e7e010ed6f",
+  "model_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56"
+}

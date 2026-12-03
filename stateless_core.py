@@ -8,7 +8,8 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from archive_replay import decode
-from round2 import dct_hash
+from content_keypoints import describe
+from image_features import dct_hash
 from watermark_core import prepare_image_features
 
 Finite = Annotated[float, Field(allow_inf_nan=False)]
@@ -24,7 +25,7 @@ class ExtractRequest(Contract):
 
 class ImageFeatureRecord(Contract):
     schema_version: Literal[1] = 1
-    algorithm: Literal["image-features-v1"] = "image-features-v1"
+    algorithm: Literal["image-features-v2"] = "image-features-v2"
     model_sha256: str
     image_sha256: str
     width: int
@@ -36,6 +37,7 @@ class ImageFeatureRecord(Contract):
     local_fingerprints: list[list[bool]]
     points: list[tuple[Finite, Finite]]
     sift_descriptors: list[list[Finite]]
+    point_colors: list[tuple[Finite, Finite, Finite]]
     retrieval_vectors: list[list[Finite]]
 
 
@@ -54,10 +56,11 @@ def image_bytes(encoded):
 def extract_features(request, encoder=None, model_sha256="none"):
     data, image = image_bytes(request.image_base64)
     features = prepare_image_features(image, side=128, encoder=encoder)
+    points, descriptors, colors = describe(image)
     return ExtractResponse(features=ImageFeatureRecord(
         model_sha256=model_sha256, image_sha256=hashlib.sha256(data).hexdigest(),
         width=image.shape[1], height=image.shape[0],
         global_fingerprint=dct_hash(image).tolist(), projection=features.projection.tolist(),
         regions=features.regions.tolist(), local_fingerprints=features.fingerprints.tolist(),
-        points=features.points.tolist(), sift_descriptors=features.sift_descriptors.tolist(),
+        points=points.tolist(), sift_descriptors=descriptors.tolist(), point_colors=colors.tolist(),
         retrieval_vectors=features.sscd_vectors.tolist()))

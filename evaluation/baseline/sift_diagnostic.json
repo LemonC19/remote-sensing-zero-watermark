@@ -1,0 +1,72 @@
+{
+  "all": {
+    "n": 432,
+    "top1": 391,
+    "accepted_correct": 80,
+    "accepted_wrong": 0,
+    "open_false_accept": 2
+  },
+  "reencode_png": {
+    "n": 48,
+    "top1": 48,
+    "accepted_correct": 48,
+    "accepted_wrong": 0,
+    "open_false_accept": 2
+  },
+  "native_crop_jpeg71": {
+    "n": 48,
+    "top1": 46,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "odd_half_jpeg77": {
+    "n": 48,
+    "top1": 38,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "whole_area_063": {
+    "n": 48,
+    "top1": 48,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "whole_cubic_074_jpeg86": {
+    "n": 48,
+    "top1": 48,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "native_crop_turn90_jpeg73": {
+    "n": 48,
+    "top1": 47,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "whole_rotate_17": {
+    "n": 48,
+    "top1": 48,
+    "accepted_correct": 32,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "whole_rotate_minus23_jpeg83": {
+    "n": 48,
+    "top1": 48,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  },
+  "severe_crop_scale_rotate_jpeg": {
+    "n": 48,
+    "top1": 20,
+    "accepted_correct": 0,
+    "accepted_wrong": 0,
+    "open_false_accept": 0
+  }
+}

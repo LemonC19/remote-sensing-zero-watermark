@@ -1,55 +1,109 @@
 # 单图零水印特征提取接口
 
-算法核心提供一个业务接口。上传一张图片，获得一份内容特征。原图入库和待查图查询使用相同接口。
+算法服务上传一张图片，返回一份内容特征。原图入库与待查图查询使用相同接口。业务系统负责关联成果 ID、版本和权属信息，保存特征，并组织数据库检索及结果展示。
 
-业务系统把成果 ID、版本、权属等业务信息与原图特征关联保存。追溯时，业务系统获取待查图特征，用自己的数据库或检索索引匹配已保存的记录，再展示候选结果。
+当前服务版本为 1.1.0，特征算法标识为 `image-features-v2`。默认使用 OpenCV 的对比度归一化、多尺度 SIFT 和 DCT。默认容器在 CPU 上运行，持久化由调用方实现。业务计算入口为 `POST /v1/extract`，另提供 `/health`、`/docs` 和 `/openapi.json`。
 
 ## 输入
 
-`POST /v1/extract`，Content-Type 为 `application/json`。
+请求使用 `Content-Type: application/json`。
 
 | 字段 | 类型 | 必填 | 含义 |
 | --- | --- | --- | --- |
-| `image_base64` | 字符串 | 是 | 图片文件字节的标准 Base64，建议 PNG 或 JPEG。支持 8 位灰度或 RGB 图 |
+| `image_base64` | 字符串 | 是 | 原始图片文件字节的标准 Base64 |
 
-例如请求体为 `{"image_base64": "<图片文件的Base64>"}`。成果 ID 和版本由业务系统在保存响应时关联。
+支持 8 位灰度或 RGB 图片，已验证 PNG、JPEG。服务从文件中解码像素。调用方将文件字节编码为 Base64 后发送。成果编号及版本在业务系统中关联保存。
 
 ## 输出
 
-响应格式为 `{"features": {...}}`，以下字段均位于 `features` 内。
+HTTP 200 的响应格式为 `{"features": {...}}`。以下字段位于 `features` 内。
 
-| 字段 | 含义与形状 |
-| --- | --- |
-| `schema_version`、`algorithm` | 特征格式版本 `1`，算法标识 `image-features-v1` |
-| `model_sha256` | 检索模型的 SHA-256。服务未配置检索模型时为 `none` |
-| `image_sha256` | 输入文件字节的 SHA-256 |
-| `width`、`height` | 输入影像的像素宽高 |
-| `global_fingerprint` | 全图 DCT 内容指纹，63 个布尔值 |
-| `fingerprint_sample_side` | 局部窗口采样边长，当前为 128 |
-| `projection` | 灰度投影轴，3 个数 |
-| `regions` | 局部窗口，当前为 25×5，每行为中心 x、中心 y、尺度、半径、方向 |
-| `local_fingerprints` | 每个局部窗口的 DCT 内容指纹，当前为 25×63 个布尔值 |
-| `points` | SIFT 特征点，N×2，对应当前输入图像坐标 |
-| `sift_descriptors` | SIFT 描述子，N×128，与 `points` 一一对应 |
-| `retrieval_vectors` | 已归一化的检索向量，配置 SSCD 后为 19×512，未配置时为空数组 |
+| 字段 | 类型或形状 | 含义 |
+| --- | --- | --- |
+| `schema_version` | 整数 | JSON 格式版本，当前为 1 |
+| `algorithm` | 字符串 | 当前固定为 `image-features-v2` |
+| `model_sha256` | 字符串 | 可选 SSCD 模型的摘要，默认 `none` |
+| `image_sha256` | 64 位十六进制字符串 | 输入文件字节的 SHA-256 |
+| `width`、`height` | 整数 | 输入图像像素宽高 |
+| `global_fingerprint` | 63 个布尔值 | 全图 DCT 内容指纹 |
+| `fingerprint_sample_side` | 整数 | 局部 DCT 窗口采样边长，当前为 128 |
+| `projection` | 3 个数 | 局部 DCT 使用的 BGR 灰度投影轴 |
+| `regions` | 25×5 | 局部 DCT 窗口，每行为中心 x、中心 y、尺度、半径、方向 |
+| `local_fingerprints` | 25×63 个布尔值 | 各窗口的 DCT 内容指纹 |
+| `points` | N×2 | 增强多尺度 SIFT 点的 x、y，已映射回输入图坐标 |
+| `sift_descriptors` | N×128 | 与点对应的 SIFT 描述子 |
+| `point_colors` | N×3 | 对应点邻域在原始像素中的 B、G、R 均值 |
+| `retrieval_vectors` | 数组 | 默认空数组。启用 SSCD 时为 19×512 的归一化检索向量 |
 
-此输出直接描述图片内容，入库和查询时均独立从当前图片计算。它与原 v1.0 根据成果 ID、版本绑定的零水印登记记录使用不同的格式，应按 `algorithm` 和模型摘要维护索引。
+N 随图像内容变化，最多 2,048 个。纯色等内容可能返回 N=0。特征提取成功表示完成计算，来源匹配与歧义处理由业务流程产生。
 
-## 业务对接
+`points`、`sift_descriptors` 和 `point_colors` 按行对应，应成套保存。它们与 `regions` 的网格窗口采用独立的采样位置。算法版本不同的特征应分别维护。SSCD 检索索引还应区分 `model_sha256`。
 
-1. 原图入库时调用提取接口，保存完整 `features`，并关联业务成果 ID、版本。
-2. 追溯时将待查图提交给相同接口，获取待查图特征。
-3. 业务系统使用相同算法与模型版本的库内特征进行相似检索、候选匹配及业务判断。
+## 业务系统对接
 
-配置 SSCD 后，第一个检索向量对应全图，后续 18 个向量对应两种尺度的局部瓦片。与原实验召回方式一致的查询方式是，用待查图的第一个向量与每份原图的 19 个向量分别计算余弦相似度，取最大值后排序。向量已经归一化，内积即余弦相似度。
+入库时调用接口，保存 `features` 并关联业务 ID、版本。查询时再次调用接口，将待查特征与库中保存的特征进行检索和比较。
 
-DCT 指纹可用位一致率比较，文件摘要可用于字节级一致查询。裁剪与旋转会改变全图布局和局部网格，需结合检索向量或局部特征做匹配。SIFT 点坐标和描述子可供业务侧完成几何匹配。相似度阈值与误接收率需要按实际检索实现和业务数据验收。
+仓库的 `feature_match.py` 提供可用于业务侧的纯函数示例。它接收两份已经提取的特征，输出几何匹配证据。可先在业务侧进行候选召回，再调用示例进行候选排序。
 
-此前 99.48% 的实测使用了候选原图像素重演。该统计不能直接用于本接口所返回特征的独立检索效果。本接口输出内容特征，具体来源判定由业务系统的检索与核验流程产生。
+```python
+from feature_match import compare_features, prepare_features
 
-无效 Base64、不可解码的图片、缺少必填字段等返回 HTTP 422。成功响应为 HTTP 200。
+# reference_features 和 query_features 均为 HTTP 响应中的 features 对象。
+reference = prepare_features(reference_features)
+query = prepare_features(query_features)
+evidence = compare_features(reference, query)
+```
 
-## 启动
+返回字段包括 `score`、`inliers`、`matches`、`descriptor_distance`、`color_error` 和 `affine`。`affine` 为候选原图坐标到待查图坐标的 2×3 仿射矩阵。无有效几何匹配时分数为 0，其余证据可能为空。
+
+示例使用互为最近邻的 RootSIFT 匹配及 RANSAC 几何核验，用内点数量、描述子距离和颜色差异组成排序分数。分数用于比较候选，不同图像的特征点数量也会影响分数。来源自动确认阈值应在业务数据上验收。现有实验的校准阈值和库外误接收计数随验收报告提供。
+
+可运行以下客户端示例，演示调用接口和在调用方内存中比较候选。
+
+```bash
+python client_example.py --url http://localhost:8000 \
+  --references original-A.png original-B.png --query suspicious.jpg
+```
+
+客户端与匹配示例位于容器外，业务系统可以按自己的存储和索引方式集成。匹配示例使用 NumPy 和 OpenCV。
+
+## 错误
+
+缺少图片、无效 Base64、不可解码的图片、位深或通道数不支持等输入错误，返回 HTTP 422，响应包含 `detail`。默认接口接收文件字节编码，成功时返回 JSON。
+
+## 默认 CPU Docker 部署
+
+```bash
+docker build -t zero-watermark-core:1.1.0 .
+docker run --rm -p 8000:8000 zero-watermark-core:1.1.0
+```
+
+使用交付镜像文件时，先加载与服务器架构对应的文件，再启动。
+
+```bash
+docker load -i zero-watermark-core-1.1.0-amd64.tar.gz
+docker run --rm -p 8000:8000 zero-watermark-core:1.1.0-amd64
+```
+
+ARM 服务器使用 `arm64` 对应镜像。检查服务可访问 `http://localhost:8000/health`。接口试调用页面位于 `/docs`，机器可读字段定义位于 `/openapi.json`。服务的健康响应包含算法版本、是否启用 SSCD 和模型摘要。
+
+## 可选 SSCD 向量
+
+需要全局及瓦片向量索引时，可在构建阶段启用 SSCD，并在启动时提供模型。
+
+```bash
+docker build --build-arg INCLUDE_SSCD=true -t zero-watermark-core:1.1.0-sscd .
+docker run --rm -p 8000:8000 \
+  -e SSCD_MODEL_PATH=/models/sscd_disc_mixup.pt \
+  -v /absolute/model-directory:/models:ro \
+  zero-watermark-core:1.1.0-sscd
+```
+
+第一个向量对应全图，后续 18 个向量对应两种尺度的瓦片。业务侧可用待查图的全图向量与每份原图的 19 个向量计算余弦相似度，取最大值排序。向量均已归一化，内积即余弦相似度。
+
+原实验权重 SHA-256 为 `9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56`。本机 Python 环境可安装 `requirements-model.txt` 后配置同一环境变量。模型在启动时加载，调用输入仍为一张图片。 [SSCD 官方权重](https://github.com/facebookresearch/sscd-copy-detection#pretrained-models)
+
+## 本机运行及测试
 
 ```bash
 python3.11 -m venv .venv
@@ -57,29 +111,12 @@ python3.11 -m venv .venv
 .venv/bin/uvicorn core_api:app --host 0.0.0.0 --port 8000
 ```
 
-Docker 配置已提供，构建与运行命令如下。
-
-```bash
-docker build -t zero-watermark-core:1.1 .
-docker run --rm -p 8000:8000 zero-watermark-core:1.1
-```
-
-需要输出检索向量时，在部署时挂载冻结模型。
-
-```bash
-docker run --rm -p 8000:8000 \
-  -e SSCD_MODEL_PATH=/models/sscd_disc_mixup.pt \
-  -v /absolute/model-directory:/models:ro \
-  zero-watermark-core:1.1
-```
-
-原实验权重 SHA-256 为 `9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56`。模型只在服务启动时加载，调用者每次上传图片即可。 [SSCD 官方权重](https://github.com/facebookresearch/sscd-copy-detection#pretrained-models)
-
-启动后可访问 `/docs` 查看请求和响应字段，通过 `/openapi.json` 获取 OpenAPI 文档，通过 `/health` 检查服务状态。
-
-## 测试
+开发和历史原型测试使用测试依赖。
 
 ```bash
 .venv/bin/python -m pip install -r requirements-test.txt
-.venv/bin/python -m unittest -v test_stateless_core test_archive_replay test_derivation_receipts
+.venv/bin/python -m unittest -v \
+  test_stateless_core test_feature_match test_archive_replay test_derivation_receipts
 ```
+
+此前 99.48% 的实测包含原图重演。当前接口的独立特征检索结果以本版本的验收报告为准。局部 DCT 指纹、相似度分数和候选排序都需要结合明确的匹配流程使用。

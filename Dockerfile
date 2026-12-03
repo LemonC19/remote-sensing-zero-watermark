@@ -1,11 +1,15 @@
 FROM python:3.11-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ARG INCLUDE_SSCD=false
+ARG VCS_REF=unknown
+LABEL org.opencontainers.image.source="https://github.com/LemonC19/remote-sensing-zero-watermark" \
+      org.opencontainers.image.revision=$VCS_REF
 COPY requirements-service.txt ./
-RUN pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch>=2.8,<3' \
-    && pip install --no-cache-dir -r requirements-service.txt
-COPY core_api.py stateless_core.py watermark_core.py archive_replay.py ./
-COPY round2.py round2_pipeline.py run.py train_sdae.py watermark.py ./
+RUN pip install --no-cache-dir -r requirements-service.txt
+RUN if [ "$INCLUDE_SSCD" = "true" ]; then       pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0';     fi
+COPY core_api.py stateless_core.py watermark_core.py archive_replay.py content_keypoints.py ./
+COPY image_features.py sscd.py watermark.py ./
 RUN useradd --uid 10001 --create-home core
 USER core
 EXPOSE 8000

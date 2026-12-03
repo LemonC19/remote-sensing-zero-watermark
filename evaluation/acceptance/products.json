@@ -1,0 +1,1802 @@
+[
+  {
+    "site": "abilene",
+    "version": "L30",
+    "path": "abilene-L30.png",
+    "product": "HLS.L30.T14SMA.2024184T171347.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-02T17:13:47.028607Z",
+    "tile": "T14SMA",
+    "bbox": [
+      -99.81,
+      32.38,
+      -99.65,
+      32.52
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-99.8100,32.3800,-99.6500,32.5200/512x512.png?collection=hls2-l30&item=HLS.L30.T14SMA.2024184T171347.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "2a29c4abbaa66995551cfabd022927509f41f44d7a3820a51d9a8e2b24c4d14c",
+    "split": "test"
+  },
+  {
+    "site": "abilene",
+    "version": "S30",
+    "path": "abilene-S30.png",
+    "product": "HLS.S30.T14SMA.2024184T170851.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-02T17:25:05.271200Z",
+    "tile": "T14SMA",
+    "bbox": [
+      -99.81,
+      32.38,
+      -99.65,
+      32.52
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-99.8100,32.3800,-99.6500,32.5200/512x512.png?collection=hls2-s30&item=HLS.S30.T14SMA.2024184T170851.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "3a6388e2bcd8a0467555ee5321b54a2fa9dd296cdfa754664eb5d486d404f844",
+    "split": "test"
+  },
+  {
+    "site": "bakersfield",
+    "version": "L30",
+    "path": "bakersfield-L30.png",
+    "product": "HLS.L30.T11SLV.2024163T183324.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-11T18:33:24.585144Z",
+    "tile": "T11SLV",
+    "bbox": [
+      -119.145,
+      35.26,
+      -118.895,
+      35.48
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.1450,35.2600,-118.8950,35.4800/768x768.png?collection=hls2-l30&item=HLS.L30.T11SLV.2024163T183324.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "8f4077467ea18fd7947f1c83d26c8b769439647a741eee126bc1c7b7e637f31e",
+    "split": "test"
+  },
+  {
+    "site": "bakersfield",
+    "version": "S30",
+    "path": "bakersfield-S30.png",
+    "product": "HLS.S30.T11SLV.2024163T182919.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-11T18:44:37.475740Z",
+    "tile": "T11SLV",
+    "bbox": [
+      -119.145,
+      35.26,
+      -118.895,
+      35.48
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.1450,35.2600,-118.8950,35.4800/768x768.png?collection=hls2-s30&item=HLS.S30.T11SLV.2024163T182919.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "27cd9c9a4c624a2d957de7be16b9e7fcc98b1664abff4471df2fa86217cacc9a",
+    "split": "test"
+  },
+  {
+    "site": "bismarck",
+    "version": "L30",
+    "path": "bismarck-L30.png",
+    "product": "HLS.L30.T14TLS.2024165T172813.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-13T17:28:13.073594Z",
+    "tile": "T14TLS",
+    "bbox": [
+      -100.905,
+      46.7,
+      -100.655,
+      46.92
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-100.9050,46.7000,-100.6550,46.9200/768x768.png?collection=hls2-l30&item=HLS.L30.T14TLS.2024165T172813.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "d96b593cba04ac2eb61b94de5a86028f7fad1750bb3989b34fe5be752abc8fad",
+    "split": "test"
+  },
+  {
+    "site": "bismarck",
+    "version": "S30",
+    "path": "bismarck-S30.png",
+    "product": "HLS.S30.T14TLS.2024163T173911.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-11T17:51:10.290600Z",
+    "tile": "T14TLS",
+    "bbox": [
+      -100.905,
+      46.7,
+      -100.655,
+      46.92
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-100.9050,46.7000,-100.6550,46.9200/768x768.png?collection=hls2-s30&item=HLS.S30.T14TLS.2024163T173911.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "236b90e7d0c1b37c5974fb372962ae172834846a377ac67dc3a0ec7ddc892912",
+    "split": "test"
+  },
+  {
+    "site": "cheyenne",
+    "version": "L30",
+    "path": "cheyenne-L30.png",
+    "product": "HLS.L30.T13TEF.2024163T174209.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-11T17:42:09.280247Z",
+    "tile": "T13TEF",
+    "bbox": [
+      -104.9,
+      41.07,
+      -104.74,
+      41.21
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-104.9000,41.0700,-104.7400,41.2100/512x512.png?collection=hls2-l30&item=HLS.L30.T13TEF.2024163T174209.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "9ba58228ea949f0f11c4bfa5e3fe152864393313882e48ff058a6d84fd193427",
+    "split": "test"
+  },
+  {
+    "site": "cheyenne",
+    "version": "S30",
+    "path": "cheyenne-S30.png",
+    "product": "HLS.S30.T13TEF.2024163T173911.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-11T17:52:47.073590Z",
+    "tile": "T13TEF",
+    "bbox": [
+      -104.9,
+      41.07,
+      -104.74,
+      41.21
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-104.9000,41.0700,-104.7400,41.2100/512x512.png?collection=hls2-s30&item=HLS.S30.T13TEF.2024163T173911.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "796aa1b0ecc0b46558b5ec1e09d8d044d06bae4a190f72ecef98cee3bd42e24f",
+    "split": "test"
+  },
+  {
+    "site": "christchurch",
+    "version": "L30",
+    "path": "christchurch-L30.png",
+    "product": "HLS.L30.T59GPM.2024163T221306.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-11T22:13:06.058972Z",
+    "tile": "T59GPM",
+    "bbox": [
+      172.505,
+      -43.64,
+      172.755,
+      -43.42
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/172.5050,-43.6400,172.7550,-43.4200/768x768.png?collection=hls2-l30&item=HLS.L30.T59GPM.2024163T221306.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "81d9ddf06f180670bf8d9930c5f66cd6a4589dff75a3296b67dd5da075df33d9",
+    "split": "test"
+  },
+  {
+    "site": "christchurch",
+    "version": "S30",
+    "path": "christchurch-S30.png",
+    "product": "HLS.S30.T59GPM.2024158T222551.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-06T22:28:23.275100Z",
+    "tile": "T59GPM",
+    "bbox": [
+      172.505,
+      -43.64,
+      172.755,
+      -43.42
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/172.5050,-43.6400,172.7550,-43.4200/768x768.png?collection=hls2-s30&item=HLS.S30.T59GPM.2024158T222551.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "e8d50ded61962b81d9ad5d410deac56049b2e4c8cd8f21996901d2485fb527f0",
+    "split": "test"
+  },
+  {
+    "site": "dubbo",
+    "version": "L30",
+    "path": "dubbo-L30.png",
+    "product": "HLS.L30.T55HFE.2024178T235457.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-26T23:54:57.717751Z",
+    "tile": "T55HFE",
+    "bbox": [
+      148.475,
+      -32.35,
+      148.725,
+      -32.13
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/148.4750,-32.3500,148.7250,-32.1300/768x768.png?collection=hls2-l30&item=HLS.L30.T55HFE.2024178T235457.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "153744c59ecbe66815768d5a98eb666e8e0913a8dec67b5e74855c401dd40d0e",
+    "split": "test"
+  },
+  {
+    "site": "dubbo",
+    "version": "S30",
+    "path": "dubbo-S30.png",
+    "product": "HLS.S30.T55HFE.2024177T001119.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-25T00:15:47.692420Z",
+    "tile": "T55HFE",
+    "bbox": [
+      148.475,
+      -32.35,
+      148.725,
+      -32.13
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/148.4750,-32.3500,148.7250,-32.1300/768x768.png?collection=hls2-s30&item=HLS.S30.T55HFE.2024177T001119.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "659463b597cebd94f414ce7db538efb2f47c2059a1c5f0fe926b7f91c5396212",
+    "split": "test"
+  },
+  {
+    "site": "edmonton",
+    "version": "L30",
+    "path": "edmonton-L30.png",
+    "product": "HLS.L30.T12UUE.2024194T183432.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-12T18:34:32.174825Z",
+    "tile": "T12UUE",
+    "bbox": [
+      -113.57,
+      53.48,
+      -113.41,
+      53.62
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.5700,53.4800,-113.4100,53.6200/512x512.png?collection=hls2-l30&item=HLS.L30.T12UUE.2024194T183432.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "675aaddc9ebb44a55d03d5b4330afd3b993df0d25dc1db36c20375b233613cc8",
+    "split": "test"
+  },
+  {
+    "site": "edmonton",
+    "version": "S30",
+    "path": "edmonton-S30.png",
+    "product": "HLS.S30.T12UUE.2024194T184931.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-12T18:59:25.601390Z",
+    "tile": "T12UUE",
+    "bbox": [
+      -113.57,
+      53.48,
+      -113.41,
+      53.62
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-113.5700,53.4800,-113.4100,53.6200/512x512.png?collection=hls2-s30&item=HLS.S30.T12UUE.2024194T184931.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "505ea9d2a79ceaa3eb1a80b11e91c74d92a02b5773a06d944d2e919c1af74569",
+    "split": "test"
+  },
+  {
+    "site": "evansville",
+    "version": "L30",
+    "path": "evansville-L30.png",
+    "product": "HLS.L30.T16SDH.2024167T162855.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-15T16:28:55.825251Z",
+    "tile": "T16SDH",
+    "bbox": [
+      -87.695,
+      37.86,
+      -87.445,
+      38.08
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-87.6950,37.8600,-87.4450,38.0800/768x768.png?collection=hls2-l30&item=HLS.L30.T16SDH.2024167T162855.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "42782e9f9a23b6ebbecfa3e77e0aa6468fe65d7f0310fc18006a4dd2dc882072",
+    "split": "test"
+  },
+  {
+    "site": "evansville",
+    "version": "S30",
+    "path": "evansville-S30.png",
+    "product": "HLS.S30.T16SDH.2024167T162839.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-15T16:42:54.054060Z",
+    "tile": "T16SDH",
+    "bbox": [
+      -87.695,
+      37.86,
+      -87.445,
+      38.08
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-87.6950,37.8600,-87.4450,38.0800/768x768.png?collection=hls2-s30&item=HLS.S30.T16SDH.2024167T162839.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "3c8627002eb1737aa26f9ae574c3a17c5c4e2599e0a2ef84a90d6038e9a41231",
+    "split": "test"
+  },
+  {
+    "site": "fort-wayne",
+    "version": "L30",
+    "path": "fort-wayne-L30.png",
+    "product": "HLS.L30.T16TFL.2024168T162153.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-16T16:21:53.194275Z",
+    "tile": "T16TFL",
+    "bbox": [
+      -85.265,
+      40.97,
+      -85.015,
+      41.19
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-85.2650,40.9700,-85.0150,41.1900/768x768.png?collection=hls2-l30&item=HLS.L30.T16TFL.2024168T162153.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "81c513b2365965af1e47d196026e945fa3bb3685d20e8696d9dfbddb71b5d1bc",
+    "split": "test"
+  },
+  {
+    "site": "fort-wayne",
+    "version": "S30",
+    "path": "fort-wayne-S30.png",
+    "product": "HLS.S30.T16TFL.2024167T162839.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-15T16:42:09.809110Z",
+    "tile": "T16TFL",
+    "bbox": [
+      -85.265,
+      40.97,
+      -85.015,
+      41.19
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-85.2650,40.9700,-85.0150,41.1900/768x768.png?collection=hls2-s30&item=HLS.S30.T16TFL.2024167T162839.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "f88180c124f9517b5b09c5e37221ded658f5cff1cf18563a74d44b40aa10cf28",
+    "split": "test"
+  },
+  {
+    "site": "geelong",
+    "version": "L30",
+    "path": "geelong-L30.png",
+    "product": "HLS.L30.T55HBT.2024185T000851.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-03T00:08:51.700853Z",
+    "tile": "T55HBT",
+    "bbox": [
+      144.235,
+      -38.26,
+      144.485,
+      -38.04
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/144.2350,-38.2600,144.4850,-38.0400/768x768.png?collection=hls2-l30&item=HLS.L30.T55HBT.2024185T000851.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 6.0,
+    "sha256": "74eec0f3995f01dffb06346242bc349444ba2166171c5b7e79712ed4525429b7",
+    "split": "test"
+  },
+  {
+    "site": "geelong",
+    "version": "S30",
+    "path": "geelong-S30.png",
+    "product": "HLS.S30.T55HBT.2024185T002101.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-03T00:27:39.562010Z",
+    "tile": "T55HBT",
+    "bbox": [
+      144.235,
+      -38.26,
+      144.485,
+      -38.04
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/144.2350,-38.2600,144.4850,-38.0400/768x768.png?collection=hls2-s30&item=HLS.S30.T55HBT.2024185T002101.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 5.0,
+    "sha256": "1f1c88d935263e50e10b479b40f7fbb44af44977b2746cedb638c23ade41dbf1",
+    "split": "test"
+  },
+  {
+    "site": "grand-junction",
+    "version": "L30",
+    "path": "grand-junction-L30.png",
+    "product": "HLS.L30.T12SYJ.2024169T175500.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-17T17:55:00.528713Z",
+    "tile": "T12SYJ",
+    "bbox": [
+      -108.675,
+      38.95,
+      -108.425,
+      39.17
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.6750,38.9500,-108.4250,39.1700/768x768.png?collection=hls2-l30&item=HLS.L30.T12SYJ.2024169T175500.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "8b99d8b478d8040e563b3941791b4160399fbe61e7e6feebdbf7abe10c9e2f21",
+    "split": "test"
+  },
+  {
+    "site": "grand-junction",
+    "version": "S30",
+    "path": "grand-junction-S30.png",
+    "product": "HLS.S30.T12SYJ.2024169T175921.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-17T18:13:20.377490Z",
+    "tile": "T12SYJ",
+    "bbox": [
+      -108.675,
+      38.95,
+      -108.425,
+      39.17
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-108.6750,38.9500,-108.4250,39.1700/768x768.png?collection=hls2-s30&item=HLS.S30.T12SYJ.2024169T175921.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "3fe61830ea4d7e2c3ca1cf8dd3b53c3072a993bea8d4bdecabd5ba9b9914a057",
+    "split": "test"
+  },
+  {
+    "site": "harrisburg",
+    "version": "L30",
+    "path": "harrisburg-L30.png",
+    "product": "HLS.L30.T18TUK.2024174T154517.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-22T15:45:17.551857Z",
+    "tile": "T18TUK",
+    "bbox": [
+      -77.015,
+      40.16,
+      -76.765,
+      40.38
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-77.0150,40.1600,-76.7650,40.3800/768x768.png?collection=hls2-l30&item=HLS.L30.T18TUK.2024174T154517.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 3.0,
+    "sha256": "f247533841fe39b71b6d541570aeaaada5acc04c3350197e87ce124cf41c8213",
+    "split": "test"
+  },
+  {
+    "site": "harrisburg",
+    "version": "S30",
+    "path": "harrisburg-S30.png",
+    "product": "HLS.S30.T18TUK.2024173T155911.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-21T16:12:10.196020Z",
+    "tile": "T18TUK",
+    "bbox": [
+      -77.015,
+      40.16,
+      -76.765,
+      40.38
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-77.0150,40.1600,-76.7650,40.3800/768x768.png?collection=hls2-s30&item=HLS.S30.T18TUK.2024173T155911.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 6.0,
+    "sha256": "fd15e6c21662bc1a1525e80b861b58d4ea4a6039c0c5b024f46d4bd024b790d6",
+    "split": "test"
+  },
+  {
+    "site": "hobart",
+    "version": "L30",
+    "path": "hobart-L30.png",
+    "product": "HLS.L30.T55GEN.2024187T235138.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-05T23:51:38.230791Z",
+    "tile": "T55GEN",
+    "bbox": [
+      147.205,
+      -42.99,
+      147.455,
+      -42.77
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/147.2050,-42.9900,147.4550,-42.7700/768x768.png?collection=hls2-l30&item=HLS.L30.T55GEN.2024187T235138.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 13.0,
+    "sha256": "5e28b340668adcfbd9c6d0ec805d9908fd173eb8aab091ec8faa0ff936ce4264",
+    "split": "test"
+  },
+  {
+    "site": "hobart",
+    "version": "S30",
+    "path": "hobart-S30.png",
+    "product": "HLS.S30.T55GEN.2024189T000231.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-07T00:08:49.066000Z",
+    "tile": "T55GEN",
+    "bbox": [
+      147.205,
+      -42.99,
+      147.455,
+      -42.77
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/147.2050,-42.9900,147.4550,-42.7700/768x768.png?collection=hls2-s30&item=HLS.S30.T55GEN.2024189T000231.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 18.0,
+    "sha256": "6a2fb1f02dddc41bd39227d731e2ec2adfc356a1e44de69977114baa2293308f",
+    "split": "test"
+  },
+  {
+    "site": "hutchinson",
+    "version": "L30",
+    "path": "hutchinson-L30.png",
+    "product": "HLS.L30.T14SNH.2024169T170557.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-17T17:05:57.858862Z",
+    "tile": "T14SNH",
+    "bbox": [
+      -98.055,
+      37.95,
+      -97.805,
+      38.17
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-98.0550,37.9500,-97.8050,38.1700/768x768.png?collection=hls2-l30&item=HLS.L30.T14SNH.2024169T170557.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "1d9640df9cc3a3ef50efc7621cfb6b05d82992841f0995d50b786abcd003aa97",
+    "split": "test"
+  },
+  {
+    "site": "hutchinson",
+    "version": "S30",
+    "path": "hutchinson-S30.png",
+    "product": "HLS.S30.T14SNH.2024169T170849.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-17T17:23:18.798970Z",
+    "tile": "T14SNH",
+    "bbox": [
+      -98.055,
+      37.95,
+      -97.805,
+      38.17
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-98.0550,37.9500,-97.8050,38.1700/768x768.png?collection=hls2-s30&item=HLS.S30.T14SNH.2024169T170849.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 5.0,
+    "sha256": "102556c2d8a618d16abdf7b1cb3a888deee62df3aa2d1e2e13fa6a475ec2d45b",
+    "split": "test"
+  },
+  {
+    "site": "kamloops",
+    "version": "L30",
+    "path": "kamloops-L30.png",
+    "product": "HLS.L30.T10UFB.2024191T185349.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-09T18:53:49.588016Z",
+    "tile": "T10UFB",
+    "bbox": [
+      -120.455,
+      50.56,
+      -120.205,
+      50.78
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.4550,50.5600,-120.2050,50.7800/768x768.png?collection=hls2-l30&item=HLS.L30.T10UFB.2024191T185349.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "826ec270fd3e18705951a45af3a2aa3b0bdfd05dfbe6047b2e5086d8e3a9a96d",
+    "split": "test"
+  },
+  {
+    "site": "kamloops",
+    "version": "S30",
+    "path": "kamloops-S30.png",
+    "product": "HLS.S30.T10UFB.2024190T190921.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-08T19:20:25.271230Z",
+    "tile": "T10UFB",
+    "bbox": [
+      -120.455,
+      50.56,
+      -120.205,
+      50.78
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-120.4550,50.5600,-120.2050,50.7800/768x768.png?collection=hls2-s30&item=HLS.S30.T10UFB.2024190T190921.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "06efcb91f195849928540e7f5f6963778bebf5571a3d5b859a4f75eff51e2b0c",
+    "split": "test"
+  },
+  {
+    "site": "kelowna",
+    "version": "L30",
+    "path": "kelowna-L30.png",
+    "product": "HLS.L30.T11ULR.2024192T184804.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-10T18:48:04.155493Z",
+    "tile": "T11ULR",
+    "bbox": [
+      -119.625,
+      49.78,
+      -119.375,
+      50.0
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.6250,49.7800,-119.3750,50.0000/768x768.png?collection=hls2-l30&item=HLS.L30.T11ULR.2024192T184804.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "9f84680b5e815fde2bb8410b48b4cf1089f037c0bffb5d1eb4d8605d05b2eb46",
+    "split": "test"
+  },
+  {
+    "site": "kelowna",
+    "version": "S30",
+    "path": "kelowna-S30.png",
+    "product": "HLS.S30.T11ULR.2024192T185919.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-07-10T19:10:36.435960Z",
+    "tile": "T11ULR",
+    "bbox": [
+      -119.625,
+      49.78,
+      -119.375,
+      50.0
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-119.6250,49.7800,-119.3750,50.0000/768x768.png?collection=hls2-s30&item=HLS.S30.T11ULR.2024192T185919.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "682171e171b711105af3b267c8837703d9bee33004d74ebed17c7fa83ed349e2",
+    "split": "test"
+  },
+  {
+    "site": "launceston",
+    "version": "L30",
+    "path": "launceston-L30.png",
+    "product": "HLS.L30.T55GEQ.2024163T235111.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-11T23:51:11.013353Z",
+    "tile": "T55GEQ",
+    "bbox": [
+      147.015,
+      -41.55,
+      147.265,
+      -41.33
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/147.0150,-41.5500,147.2650,-41.3300/768x768.png?collection=hls2-l30&item=HLS.L30.T55GEQ.2024163T235111.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 9.0,
+    "sha256": "7dd32b38d1ec19cdf9ffd2da7104beeb34ce4cd62b38342fd2d2af0f12c7759e",
+    "split": "test"
+  },
+  {
+    "site": "launceston",
+    "version": "S30",
+    "path": "launceston-S30.png",
+    "product": "HLS.S30.T55GEQ.2024164T000229.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-12T00:08:19.906960Z",
+    "tile": "T55GEQ",
+    "bbox": [
+      147.015,
+      -41.55,
+      147.265,
+      -41.33
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/147.0150,-41.5500,147.2650,-41.3300/768x768.png?collection=hls2-s30&item=HLS.S30.T55GEQ.2024164T000229.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 7.0,
+    "sha256": "fe07f20b8c8adddbe83fb5a246e05d4af4fdf143db6500c287fd31bbb008edd9",
+    "split": "test"
+  },
+  {
+    "site": "leon",
+    "version": "L30",
+    "path": "leon-L30.png",
+    "product": "HLS.L30.T29TQH.2024155T110630.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-03T11:06:30.810127Z",
+    "tile": "T29TQH",
+    "bbox": [
+      -5.695,
+      42.49,
+      -5.445,
+      42.71
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-5.6950,42.4900,-5.4450,42.7100/768x768.png?collection=hls2-l30&item=HLS.L30.T29TQH.2024155T110630.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 16.0,
+    "sha256": "d48b15e1f54bfba6458ccbdb7924da684c2c2486fd4b30b5036aed1ab4ba7b9d",
+    "split": "test"
+  },
+  {
+    "site": "leon",
+    "version": "S30",
+    "path": "leon-S30.png",
+    "product": "HLS.S30.T29TQH.2024149T112121.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-05-28T11:29:26.072320Z",
+    "tile": "T29TQH",
+    "bbox": [
+      -5.695,
+      42.49,
+      -5.445,
+      42.71
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-5.6950,42.4900,-5.4450,42.7100/768x768.png?collection=hls2-s30&item=HLS.S30.T29TQH.2024149T112121.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "c11dadbc20e51295d6e7626ba3d54f7f4790db749aa57b3cae0357c27edee828",
+    "split": "test"
+  },
+  {
+    "site": "linz",
+    "version": "L30",
+    "path": "linz-L30.png",
+    "product": "HLS.L30.T33UVP.2024191T095046.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-09T09:50:46.235453Z",
+    "tile": "T33UVP",
+    "bbox": [
+      14.165,
+      48.2,
+      14.415,
+      48.42
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/14.1650,48.2000,14.4150,48.4200/768x768.png?collection=hls2-l30&item=HLS.L30.T33UVP.2024191T095046.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 16.0,
+    "sha256": "8af7bc5cca0274e4644dba00c0a4b219b2b8aecaa0abf93a583f41fa92a8d96c",
+    "split": "test"
+  },
+  {
+    "site": "linz",
+    "version": "S30",
+    "path": "linz-S30.png",
+    "product": "HLS.S30.T33UVP.2024188T100601.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-06T10:17:23.257500Z",
+    "tile": "T33UVP",
+    "bbox": [
+      14.165,
+      48.2,
+      14.415,
+      48.42
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/14.1650,48.2000,14.4150,48.4200/768x768.png?collection=hls2-s30&item=HLS.S30.T33UVP.2024188T100601.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "e36383f10a0c4283fa03dc8560452aa780292f7647fc931dc404cb51c43f5b2f",
+    "split": "test"
+  },
+  {
+    "site": "london-ca",
+    "version": "L30",
+    "path": "london-ca-L30.png",
+    "product": "HLS.L30.T17TMH.2024163T160252.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-11T16:02:52.252699Z",
+    "tile": "T17TMH",
+    "bbox": [
+      -81.33,
+      42.91,
+      -81.17,
+      43.05
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.3300,42.9100,-81.1700,43.0500/512x512.png?collection=hls2-l30&item=HLS.L30.T17TMH.2024163T160252.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 7.0,
+    "sha256": "ac8d970b2b936444c4f6c1c8005e1838052b354b3cb9e124fcecdc9fd6420ffb",
+    "split": "test"
+  },
+  {
+    "site": "london-ca",
+    "version": "S30",
+    "path": "london-ca-S30.png",
+    "product": "HLS.S30.T17TMH.2024164T161829.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-12T16:31:33.424360Z",
+    "tile": "T17TMH",
+    "bbox": [
+      -81.33,
+      42.91,
+      -81.17,
+      43.05
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.3300,42.9100,-81.1700,43.0500/512x512.png?collection=hls2-s30&item=HLS.S30.T17TMH.2024164T161829.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 17.0,
+    "sha256": "0127d97d76f51e5830fa59c7023795719f8b9b0b3ddb38a062c710c354b0fdbf",
+    "split": "test"
+  },
+  {
+    "site": "lubumbashi",
+    "version": "L30",
+    "path": "lubumbashi-L30.png",
+    "product": "HLS.L30.T35LNH.2024153T081550.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-01T08:15:50.854329Z",
+    "tile": "T35LNH",
+    "bbox": [
+      27.355,
+      -11.77,
+      27.605,
+      -11.55
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/27.3550,-11.7700,27.6050,-11.5500/768x768.png?collection=hls2-l30&item=HLS.L30.T35LNH.2024153T081550.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "cb47ae7154bc94290700facd21f883de8f8ef085da1a6ccfc6a8488773be8b2c",
+    "split": "test"
+  },
+  {
+    "site": "lubumbashi",
+    "version": "S30",
+    "path": "lubumbashi-S30.png",
+    "product": "HLS.S30.T35LNH.2024152T080611.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-05-31T08:33:27.149270Z",
+    "tile": "T35LNH",
+    "bbox": [
+      27.355,
+      -11.77,
+      27.605,
+      -11.55
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/27.3550,-11.7700,27.6050,-11.5500/768x768.png?collection=hls2-s30&item=HLS.S30.T35LNH.2024152T080611.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "b9ea5bb7baf16d33b0ec52ec42fe8abe0179e69248af86b8208bc5cb3ae7bf5e",
+    "split": "test"
+  },
+  {
+    "site": "medicine-hat",
+    "version": "L30",
+    "path": "medicine-hat-L30.png",
+    "product": "HLS.L30.T12UWA.2024158T181057.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-06T18:10:57.007681Z",
+    "tile": "T12UWA",
+    "bbox": [
+      -110.805,
+      49.93,
+      -110.555,
+      50.15
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8050,49.9300,-110.5550,50.1500/768x768.png?collection=hls2-l30&item=HLS.L30.T12UWA.2024158T181057.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 3.0,
+    "sha256": "86232486f7e766764e558df9da4e53786fe793a58be80f20508f3c8ddedad2a4",
+    "split": "test"
+  },
+  {
+    "site": "medicine-hat",
+    "version": "S30",
+    "path": "medicine-hat-S30.png",
+    "product": "HLS.S30.T12UWA.2024158T182921.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-06T18:40:22.989090Z",
+    "tile": "T12UWA",
+    "bbox": [
+      -110.805,
+      49.93,
+      -110.555,
+      50.15
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-110.8050,49.9300,-110.5550,50.1500/768x768.png?collection=hls2-s30&item=HLS.S30.T12UWA.2024158T182921.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 6.0,
+    "sha256": "332cbedfd07f31b32dfa8c82039a86aedfb4214c566e9d679a71e5f3922039f4",
+    "split": "test"
+  },
+  {
+    "site": "new-plymouth",
+    "version": "L30",
+    "path": "new-plymouth-L30.png",
+    "product": "HLS.L30.T59HQS.2024179T221140.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-27T22:11:40.963532Z",
+    "tile": "T59HQS",
+    "bbox": [
+      173.955,
+      -39.17,
+      174.205,
+      -38.95
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/173.9550,-39.1700,174.2050,-38.9500/768x768.png?collection=hls2-l30&item=HLS.L30.T59HQS.2024179T221140.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 16.0,
+    "sha256": "025056ae358653aa0efece82f95f7a8369421283bcedb9579f481cb78526c599",
+    "split": "test"
+  },
+  {
+    "site": "new-plymouth",
+    "version": "S30",
+    "path": "new-plymouth-S30.png",
+    "product": "HLS.S30.T59HQS.2024178T222551.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-26T22:27:04.748250Z",
+    "tile": "T59HQS",
+    "bbox": [
+      173.955,
+      -39.17,
+      174.205,
+      -38.95
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/173.9550,-39.1700,174.2050,-38.9500/768x768.png?collection=hls2-s30&item=HLS.S30.T59HQS.2024178T222551.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 6.0,
+    "sha256": "908fa064bd8103bb8102ab15330d7b3699acc5f8257bfbb45162036db8ee9a19",
+    "split": "test"
+  },
+  {
+    "site": "odessa",
+    "version": "L30",
+    "path": "odessa-L30.png",
+    "product": "HLS.L30.T13SGR.2024167T171952.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-15T17:19:52.866578Z",
+    "tile": "T13SGR",
+    "bbox": [
+      -102.495,
+      31.74,
+      -102.245,
+      31.96
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-102.4950,31.7400,-102.2450,31.9600/768x768.png?collection=hls2-l30&item=HLS.L30.T13SGR.2024167T171952.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "f7ce9caa44e994e975f4b1113112da70bf4fb7b61343d388358e9b0749d6bf89",
+    "split": "test"
+  },
+  {
+    "site": "odessa",
+    "version": "S30",
+    "path": "odessa-S30.png",
+    "product": "HLS.S30.T13SGR.2024167T171901.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-15T17:35:13.156300Z",
+    "tile": "T13SGR",
+    "bbox": [
+      -102.495,
+      31.74,
+      -102.245,
+      31.96
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-102.4950,31.7400,-102.2450,31.9600/768x768.png?collection=hls2-s30&item=HLS.S30.T13SGR.2024167T171901.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 4.0,
+    "sha256": "65d2ced89dc05b5b47aa9a1ef989f0617b92e2f7e8dce69584af5d9555a7efd2",
+    "split": "test"
+  },
+  {
+    "site": "orange-au",
+    "version": "L30",
+    "path": "orange-au-L30.png",
+    "product": "HLS.L30.T55HFD.2024178T235457.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-26T23:54:57.717751Z",
+    "tile": "T55HFD",
+    "bbox": [
+      148.975,
+      -33.39,
+      149.225,
+      -33.17
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/148.9750,-33.3900,149.2250,-33.1700/768x768.png?collection=hls2-l30&item=HLS.L30.T55HFD.2024178T235457.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "e4338f2b1b94076536827e57b0cbbda3f63d960ff3d5f248b62e04bab3399793",
+    "split": "test"
+  },
+  {
+    "site": "orange-au",
+    "version": "S30",
+    "path": "orange-au-S30.png",
+    "product": "HLS.S30.T55HFD.2024179T000221.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-27T00:06:05.650370Z",
+    "tile": "T55HFD",
+    "bbox": [
+      148.975,
+      -33.39,
+      149.225,
+      -33.17
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/148.9750,-33.3900,149.2250,-33.1700/768x768.png?collection=hls2-s30&item=HLS.S30.T55HFD.2024179T000221.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "91b7a4f3370ac6cc56b8a64c6241f3137e727a8f8eff7b43d8f5d3816cb8c83e",
+    "split": "test"
+  },
+  {
+    "site": "palmerston-north",
+    "version": "L30",
+    "path": "palmerston-north-L30.png",
+    "product": "HLS.L30.T60GUA.2024189T220001.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-07T22:00:01.183514Z",
+    "tile": "T60GUA",
+    "bbox": [
+      175.485,
+      -40.47,
+      175.735,
+      -40.25
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/175.4850,-40.4700,175.7350,-40.2500/768x768.png?collection=hls2-l30&item=HLS.L30.T60GUA.2024189T220001.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 6.0,
+    "sha256": "04c3e0d831820633a2a7faffbdf13a405f845ec8ffee7fc5052951545c8cd890",
+    "split": "test"
+  },
+  {
+    "site": "palmerston-north",
+    "version": "S30",
+    "path": "palmerston-north-S30.png",
+    "product": "HLS.S30.T60GUA.2024190T221609.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-07-08T22:17:18.777150Z",
+    "tile": "T60GUA",
+    "bbox": [
+      175.485,
+      -40.47,
+      175.735,
+      -40.25
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/175.4850,-40.4700,175.7350,-40.2500/768x768.png?collection=hls2-s30&item=HLS.S30.T60GUA.2024190T221609.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 9.0,
+    "sha256": "b34c9cba51c33c241d6aaa79f0a37e919d2b6dae2714f02b2e7f573f712f9c95",
+    "split": "test"
+  },
+  {
+    "site": "pierre",
+    "version": "L30",
+    "path": "pierre-L30.png",
+    "product": "HLS.L30.T14TLQ.2024150T172306.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-05-29T17:23:06.338061Z",
+    "tile": "T14TLQ",
+    "bbox": [
+      -100.475,
+      44.26,
+      -100.225,
+      44.48
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-100.4750,44.2600,-100.2250,44.4800/768x768.png?collection=hls2-l30&item=HLS.L30.T14TLQ.2024150T172306.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "3ae7af555cb2606d1dbdf79e13c0db347e6706704ee688aff561df69105586da",
+    "split": "test"
+  },
+  {
+    "site": "pierre",
+    "version": "S30",
+    "path": "pierre-S30.png",
+    "product": "HLS.S30.T14TLQ.2024150T172901.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-05-29T17:41:38.369320Z",
+    "tile": "T14TLQ",
+    "bbox": [
+      -100.475,
+      44.26,
+      -100.225,
+      44.48
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-100.4750,44.2600,-100.2250,44.4800/768x768.png?collection=hls2-s30&item=HLS.S30.T14TLQ.2024150T172901.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "f62c74b76776160ca2af39b68b9eeda04db133ad6609bbf5d0f48a78246b16cc",
+    "split": "test"
+  },
+  {
+    "site": "pueblo",
+    "version": "L30",
+    "path": "pueblo-L30.png",
+    "product": "HLS.L30.T13SEC.2024148T173704.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-05-27T17:37:04.294516Z",
+    "tile": "T13SEC",
+    "bbox": [
+      -104.735,
+      38.14,
+      -104.485,
+      38.36
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-104.7350,38.1400,-104.4850,38.3600/768x768.png?collection=hls2-l30&item=HLS.L30.T13SEC.2024148T173704.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "f9baddf737b7f8b7f4e5702fd6f84d5d5448b007db25d77ea5cec2f42b3d7d6d",
+    "split": "test"
+  },
+  {
+    "site": "pueblo",
+    "version": "S30",
+    "path": "pueblo-S30.png",
+    "product": "HLS.S30.T13SEC.2024148T173859.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-05-27T17:53:24.435580Z",
+    "tile": "T13SEC",
+    "bbox": [
+      -104.735,
+      38.14,
+      -104.485,
+      38.36
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-104.7350,38.1400,-104.4850,38.3600/768x768.png?collection=hls2-s30&item=HLS.S30.T13SEC.2024148T173859.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "8b0d7b526534b77e5010fd81f253eacbb200dfa8aeea54332969ea0b81c9b6c3",
+    "split": "test"
+  },
+  {
+    "site": "rapid-city",
+    "version": "L30",
+    "path": "rapid-city-L30.png",
+    "product": "HLS.L30.T13TFJ.2024148T173528.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-05-27T17:35:28.760107Z",
+    "tile": "T13TFJ",
+    "bbox": [
+      -103.355,
+      43.97,
+      -103.105,
+      44.19
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-103.3550,43.9700,-103.1050,44.1900/768x768.png?collection=hls2-l30&item=HLS.L30.T13TFJ.2024148T173528.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 12.0,
+    "sha256": "01f7a0185245fa210a16f60146d2f24b9c6992fb080394eea42056ae1064f3cb",
+    "split": "test"
+  },
+  {
+    "site": "rapid-city",
+    "version": "S30",
+    "path": "rapid-city-S30.png",
+    "product": "HLS.S30.T13TFJ.2024148T173859.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-05-27T17:51:53.674600Z",
+    "tile": "T13TFJ",
+    "bbox": [
+      -103.355,
+      43.97,
+      -103.105,
+      44.19
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-103.3550,43.9700,-103.1050,44.1900/768x768.png?collection=hls2-s30&item=HLS.S30.T13TFJ.2024148T173859.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 14.0,
+    "sha256": "8f8410bcda884e42c77361f935764818a5bceae9889d22eff2125f7d5a33de98",
+    "split": "test"
+  },
+  {
+    "site": "salamanca",
+    "version": "L30",
+    "path": "salamanca-L30.png",
+    "product": "HLS.L30.T30TTL.2024156T110026.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-04T11:00:26.518743Z",
+    "tile": "T30TTL",
+    "bbox": [
+      -5.785,
+      40.86,
+      -5.535,
+      41.08
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-5.7850,40.8600,-5.5350,41.0800/768x768.png?collection=hls2-l30&item=HLS.L30.T30TTL.2024156T110026.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 9.0,
+    "sha256": "8ba1f0eb52458ac3533298197533e9965d3593bcf12c42b7986bc73641ec7b65",
+    "split": "test"
+  },
+  {
+    "site": "salamanca",
+    "version": "S30",
+    "path": "salamanca-S30.png",
+    "product": "HLS.S30.T30TTL.2024156T110621.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-04T11:20:01.727060Z",
+    "tile": "T30TTL",
+    "bbox": [
+      -5.785,
+      40.86,
+      -5.535,
+      41.08
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-5.7850,40.8600,-5.5350,41.0800/768x768.png?collection=hls2-s30&item=HLS.S30.T30TTL.2024156T110621.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 11.0,
+    "sha256": "e5fe64d04dcb8cede63bd4faebf997a9c8c31029c369771bf84fd6f95ae9c1d2",
+    "split": "test"
+  },
+  {
+    "site": "salina",
+    "version": "L30",
+    "path": "salina-L30.png",
+    "product": "HLS.L30.T14SPJ.2024169T170533.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-17T17:05:33.963586Z",
+    "tile": "T14SPJ",
+    "bbox": [
+      -97.69,
+      38.77,
+      -97.53,
+      38.91
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-97.6900,38.7700,-97.5300,38.9100/512x512.png?collection=hls2-l30&item=HLS.L30.T14SPJ.2024169T170533.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "9cccc62954b4de1739fcfbd4639024d7093ec8068a8a62a7fb439a8d73585fea",
+    "split": "test"
+  },
+  {
+    "site": "salina",
+    "version": "S30",
+    "path": "salina-S30.png",
+    "product": "HLS.S30.T14SPJ.2024169T170849.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-17T17:22:56.058530Z",
+    "tile": "T14SPJ",
+    "bbox": [
+      -97.69,
+      38.77,
+      -97.53,
+      38.91
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-97.6900,38.7700,-97.5300,38.9100/512x512.png?collection=hls2-s30&item=HLS.S30.T14SPJ.2024169T170849.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 11.0,
+    "sha256": "d29ef5af590321bad2dd616cc8739ba2a585a7642255a540ec6e3827a03a381e",
+    "split": "test"
+  },
+  {
+    "site": "san-luis",
+    "version": "L30",
+    "path": "san-luis-L30.png",
+    "product": "HLS.L30.T19HGD.2024184T141356.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-02T14:13:56.922596Z",
+    "tile": "T19HGD",
+    "bbox": [
+      -66.465,
+      -33.41,
+      -66.215,
+      -33.19
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-66.4650,-33.4100,-66.2150,-33.1900/768x768.png?collection=hls2-l30&item=HLS.L30.T19HGD.2024184T141356.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 12.0,
+    "sha256": "2c8e59d183ff974dcdd7f62cfbee91f7e8a80e1bfcfa40f68143c7fb33248669",
+    "split": "test"
+  },
+  {
+    "site": "san-luis",
+    "version": "S30",
+    "path": "san-luis-S30.png",
+    "product": "HLS.S30.T19HGD.2024182T141719.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-30T14:32:02.224860Z",
+    "tile": "T19HGD",
+    "bbox": [
+      -66.465,
+      -33.41,
+      -66.215,
+      -33.19
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-66.4650,-33.4100,-66.2150,-33.1900/768x768.png?collection=hls2-s30&item=HLS.S30.T19HGD.2024182T141719.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "ad7fa6c21d08f9a67cbb3e8ea6a1060f7c7e7d74468926e74882d410c6fade36",
+    "split": "test"
+  },
+  {
+    "site": "san-rafael-ar",
+    "version": "L30",
+    "path": "san-rafael-ar-L30.png",
+    "product": "HLS.L30.T19HEB.2024191T142104.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-09T14:21:04.843959Z",
+    "tile": "T19HEB",
+    "bbox": [
+      -68.455,
+      -34.73,
+      -68.205,
+      -34.51
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-68.4550,-34.7300,-68.2050,-34.5100/768x768.png?collection=hls2-l30&item=HLS.L30.T19HEB.2024191T142104.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 4.0,
+    "sha256": "9a455f3102de82e1c9b6f3900b7711d7f122fdcd3202347aa91b1ec3dc76f45d",
+    "split": "test"
+  },
+  {
+    "site": "san-rafael-ar",
+    "version": "S30",
+    "path": "san-rafael-ar-S30.png",
+    "product": "HLS.S30.T19HEB.2024190T142721.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-08T14:42:34.165920Z",
+    "tile": "T19HEB",
+    "bbox": [
+      -68.455,
+      -34.73,
+      -68.205,
+      -34.51
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-68.4550,-34.7300,-68.2050,-34.5100/768x768.png?collection=hls2-s30&item=HLS.S30.T19HEB.2024190T142721.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "75282048bba70f915378b7e150c029f523de1f43f04003c113bf0a4773f2a980",
+    "split": "test"
+  },
+  {
+    "site": "saskatoon",
+    "version": "L30",
+    "path": "saskatoon-L30.png",
+    "product": "HLS.L30.T13UCT.2024192T175813.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-10T17:58:13.167295Z",
+    "tile": "T13UCT",
+    "bbox": [
+      -106.795,
+      52.02,
+      -106.545,
+      52.24
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7950,52.0200,-106.5450,52.2400/768x768.png?collection=hls2-l30&item=HLS.L30.T13UCT.2024192T175813.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "8812e12d993712416ac42ba7069213c17658843ceac13f76cc5cd3ac5d4c9e64",
+    "split": "test"
+  },
+  {
+    "site": "saskatoon",
+    "version": "S30",
+    "path": "saskatoon-S30.png",
+    "product": "HLS.S30.T13UCT.2024192T180921.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-10T18:19:49.691450Z",
+    "tile": "T13UCT",
+    "bbox": [
+      -106.795,
+      52.02,
+      -106.545,
+      52.24
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-106.7950,52.0200,-106.5450,52.2400/768x768.png?collection=hls2-s30&item=HLS.S30.T13UCT.2024192T180921.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "e22573a210b8151fc9c86afdb5e0701ca303f803a576ad247bbe1ab34df15816",
+    "split": "test"
+  },
+  {
+    "site": "sault-ste-marie",
+    "version": "L30",
+    "path": "sault-ste-marie-L30.png",
+    "product": "HLS.L30.T16TFS.2024152T162011.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-05-31T16:20:11.521976Z",
+    "tile": "T16TFS",
+    "bbox": [
+      -84.43,
+      46.45,
+      -84.27,
+      46.59
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.4300,46.4500,-84.2700,46.5900/512x512.png?collection=hls2-l30&item=HLS.L30.T16TFS.2024152T162011.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "e9e4456eedd906461c69f655c2c6cbbaa6882b8145422ac2153f58d0133a8998",
+    "split": "test"
+  },
+  {
+    "site": "sault-ste-marie",
+    "version": "S30",
+    "path": "sault-ste-marie-S30.png",
+    "product": "HLS.S30.T16TFS.2024152T162841.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-05-31T16:40:43.060780Z",
+    "tile": "T16TFS",
+    "bbox": [
+      -84.43,
+      46.45,
+      -84.27,
+      46.59
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-84.4300,46.4500,-84.2700,46.5900/512x512.png?collection=hls2-s30&item=HLS.S30.T16TFS.2024152T162841.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 5.0,
+    "sha256": "3ff6cb4b63754ddcf7b41cc0f2f490d1d7371ba799525a2a3d63d8f7f8e80e74",
+    "split": "test"
+  },
+  {
+    "site": "shepparton",
+    "version": "L30",
+    "path": "shepparton-L30.png",
+    "product": "HLS.L30.T55HCV.2024185T000827.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-03T00:08:27.737826Z",
+    "tile": "T55HCV",
+    "bbox": [
+      145.275,
+      -36.49,
+      145.525,
+      -36.27
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/145.2750,-36.4900,145.5250,-36.2700/768x768.png?collection=hls2-l30&item=HLS.L30.T55HCV.2024185T000827.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "acb0a9cda1157c2fa0751f58ca5775b5664e7fa9920c5dc76b532c44244500f5",
+    "split": "test"
+  },
+  {
+    "site": "shepparton",
+    "version": "S30",
+    "path": "shepparton-S30.png",
+    "product": "HLS.S30.T55HCV.2024185T002101.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-03T00:27:07.006160Z",
+    "tile": "T55HCV",
+    "bbox": [
+      145.275,
+      -36.49,
+      145.525,
+      -36.27
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/145.2750,-36.4900,145.5250,-36.2700/768x768.png?collection=hls2-s30&item=HLS.S30.T55HCV.2024185T002101.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "a889f43a7af0fbe59c3a993a17651c24159f5c39f0cca7ea8c17b120bcab434c",
+    "split": "test"
+  },
+  {
+    "site": "sioux-city",
+    "version": "L30",
+    "path": "sioux-city-L30.png",
+    "product": "HLS.L30.T14TQN.2024192T171110.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-10T17:11:10.469941Z",
+    "tile": "T14TQN",
+    "bbox": [
+      -96.525,
+      42.39,
+      -96.275,
+      42.61
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-96.5250,42.3900,-96.2750,42.6100/768x768.png?collection=hls2-l30&item=HLS.L30.T14TQN.2024192T171110.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "1f9bd6386d5d95a6f2467e79a4ef0e19ba2aa496f70d6e755a1a021cce40ceca",
+    "split": "test"
+  },
+  {
+    "site": "sioux-city",
+    "version": "S30",
+    "path": "sioux-city-S30.png",
+    "product": "HLS.S30.T14TQN.2024192T171859.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-07-10T17:31:55.397640Z",
+    "tile": "T14TQN",
+    "bbox": [
+      -96.525,
+      42.39,
+      -96.275,
+      42.61
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-96.5250,42.3900,-96.2750,42.6100/768x768.png?collection=hls2-s30&item=HLS.S30.T14TQN.2024192T171859.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 7.0,
+    "sha256": "8aa12702857b81745e1ab86b71b88b4a2b6ff45d06974e2d898e812679ec8500",
+    "split": "test"
+  },
+  {
+    "site": "st-cloud",
+    "version": "L30",
+    "path": "st-cloud-L30.png",
+    "product": "HLS.L30.T15TVL.2024194T165802.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-07-12T16:58:02.278644Z",
+    "tile": "T15TVL",
+    "bbox": [
+      -94.24,
+      45.49,
+      -94.08,
+      45.63
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.2400,45.4900,-94.0800,45.6300/512x512.png?collection=hls2-l30&item=HLS.L30.T15TVL.2024194T165802.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 17.0,
+    "sha256": "4b04c5775c51e315dfd465263983cd9133ddc4fc06513b3e7431b2241d8a152b",
+    "split": "test"
+  },
+  {
+    "site": "st-cloud",
+    "version": "S30",
+    "path": "st-cloud-S30.png",
+    "product": "HLS.S30.T15TVL.2024194T170941.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-07-12T17:21:08.987910Z",
+    "tile": "T15TVL",
+    "bbox": [
+      -94.24,
+      45.49,
+      -94.08,
+      45.63
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-94.2400,45.4900,-94.0800,45.6300/512x512.png?collection=hls2-s30&item=HLS.S30.T15TVL.2024194T170941.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 15.0,
+    "sha256": "d02609fb74b44b87481d9dbc54b4926cf27018ad23f5896616812417754a7de5",
+    "split": "test"
+  },
+  {
+    "site": "sudbury",
+    "version": "L30",
+    "path": "sudbury-L30.png",
+    "product": "HLS.L30.T17TMM.2024169T161408.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-17T16:14:08.066125Z",
+    "tile": "T17TMM",
+    "bbox": [
+      -81.07,
+      46.42,
+      -80.91,
+      46.56
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.0700,46.4200,-80.9100,46.5600/512x512.png?collection=hls2-l30&item=HLS.L30.T17TMM.2024169T161408.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 16.0,
+    "sha256": "ae26375477632abaab62518efc7efa9a636a1da966370ad6f41f002c5f170091",
+    "split": "test"
+  },
+  {
+    "site": "sudbury",
+    "version": "S30",
+    "path": "sudbury-S30.png",
+    "product": "HLS.S30.T17TMM.2024169T161911.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-17T16:30:38.443740Z",
+    "tile": "T17TMM",
+    "bbox": [
+      -81.07,
+      46.42,
+      -80.91,
+      46.56
+    ],
+    "pixels": 512,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-81.0700,46.4200,-80.9100,46.5600/512x512.png?collection=hls2-s30&item=HLS.S30.T17TMM.2024169T161911.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 8.0,
+    "sha256": "03311f070e3c4f9d904bba93b0d2f683bd2fc118d5a5114cce2058e9f97a85f8",
+    "split": "test"
+  },
+  {
+    "site": "terre-haute",
+    "version": "L30",
+    "path": "terre-haute-L30.png",
+    "product": "HLS.L30.T16SDJ.2024167T162831.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-15T16:28:31.942708Z",
+    "tile": "T16SDJ",
+    "bbox": [
+      -87.535,
+      39.36,
+      -87.285,
+      39.58
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-87.5350,39.3600,-87.2850,39.5800/768x768.png?collection=hls2-l30&item=HLS.L30.T16SDJ.2024167T162831.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "43d8115e8414f10edbe8de8a68b472317804decec603f2eb8ed39c3a624cb2f1",
+    "split": "test"
+  },
+  {
+    "site": "terre-haute",
+    "version": "S30",
+    "path": "terre-haute-S30.png",
+    "product": "HLS.S30.T16SDJ.2024167T162839.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-06-15T16:42:45.748170Z",
+    "tile": "T16SDJ",
+    "bbox": [
+      -87.535,
+      39.36,
+      -87.285,
+      39.58
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-87.5350,39.3600,-87.2850,39.5800/768x768.png?collection=hls2-s30&item=HLS.S30.T16SDJ.2024167T162839.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 2.0,
+    "sha256": "c1cf37dd8d71f9c0cef18f5c463bed07c55695b16b24af8b30666875e3be2772",
+    "split": "test"
+  },
+  {
+    "site": "thunder-bay",
+    "version": "L30",
+    "path": "thunder-bay-L30.png",
+    "product": "HLS.L30.T15UYP.2024148T164431.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-05-27T16:44:31.114406Z",
+    "tile": "T15UYP",
+    "bbox": [
+      -89.375,
+      48.27,
+      -89.125,
+      48.49
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.3750,48.2700,-89.1250,48.4900/768x768.png?collection=hls2-l30&item=HLS.L30.T15UYP.2024148T164431.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 16.0,
+    "sha256": "ea63c49456e5ec06b002b5c5cbec1586acd1c92b627822918fc91dc28723b5e3",
+    "split": "test"
+  },
+  {
+    "site": "thunder-bay",
+    "version": "S30",
+    "path": "thunder-bay-S30.png",
+    "product": "HLS.S30.T15UYP.2024148T164901.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-05-27T17:00:19.688740Z",
+    "tile": "T15UYP",
+    "bbox": [
+      -89.375,
+      48.27,
+      -89.125,
+      48.49
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-89.3750,48.2700,-89.1250,48.4900/768x768.png?collection=hls2-s30&item=HLS.S30.T15UYP.2024148T164901.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 14.0,
+    "sha256": "2611f1ce849061c846863cfa946bc3ac299733d9de8055862a6385449723af7b",
+    "split": "test"
+  },
+  {
+    "site": "townsville",
+    "version": "L30",
+    "path": "townsville-L30.png",
+    "product": "HLS.L30.T55KDU.2024168T000946.v2.0",
+    "platform": "landsat-8",
+    "datetime": "2024-06-16T00:09:46.108521Z",
+    "tile": "T55KDU",
+    "bbox": [
+      146.685,
+      -19.37,
+      146.935,
+      -19.15
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/146.6850,-19.3700,146.9350,-19.1500/768x768.png?collection=hls2-l30&item=HLS.L30.T55KDU.2024168T000946.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "64c3a99b35e2acc6b5c4cc3a156c5240bbd25ac8c5db4c350a2ff4b61601f9f9",
+    "split": "test"
+  },
+  {
+    "site": "townsville",
+    "version": "S30",
+    "path": "townsville-S30.png",
+    "product": "HLS.S30.T55KDU.2024168T002711.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-16T00:32:25.454430Z",
+    "tile": "T55KDU",
+    "bbox": [
+      146.685,
+      -19.37,
+      146.935,
+      -19.15
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/146.6850,-19.3700,146.9350,-19.1500/768x768.png?collection=hls2-s30&item=HLS.S30.T55KDU.2024168T002711.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "a8d95d792a352eb5af4d8745dfcbdf02c23b5c5e7b8963267214a54cb82a0fd3",
+    "split": "test"
+  },
+  {
+    "site": "valladolid",
+    "version": "L30",
+    "path": "valladolid-L30.png",
+    "product": "HLS.L30.T30TUM.2024180T110003.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-06-28T11:00:03.006976Z",
+    "tile": "T30TUM",
+    "bbox": [
+      -4.845,
+      41.54,
+      -4.595,
+      41.76
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-4.8450,41.5400,-4.5950,41.7600/768x768.png?collection=hls2-l30&item=HLS.L30.T30TUM.2024180T110003.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "83c670f88fafc7809072dfe78102dfad5b727a9af6e1eeefcfc93d05353026b0",
+    "split": "test"
+  },
+  {
+    "site": "valladolid",
+    "version": "S30",
+    "path": "valladolid-S30.png",
+    "product": "HLS.S30.T30TUM.2024176T110641.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-06-24T11:19:42.552610Z",
+    "tile": "T30TUM",
+    "bbox": [
+      -4.845,
+      41.54,
+      -4.595,
+      41.76
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-4.8450,41.5400,-4.5950,41.7600/768x768.png?collection=hls2-s30&item=HLS.S30.T30TUM.2024176T110641.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "f4aac4720afa4e01e5d27deaa3b2c72fb774aee24e71e304006c85a1682abaf0",
+    "split": "test"
+  },
+  {
+    "site": "wagga-wagga",
+    "version": "L30",
+    "path": "wagga-wagga-L30.png",
+    "product": "HLS.L30.T55HEB.2024186T235545.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-07-04T23:55:45.135430Z",
+    "tile": "T55HEB",
+    "bbox": [
+      147.235,
+      -35.23,
+      147.485,
+      -35.01
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/147.2350,-35.2300,147.4850,-35.0100/768x768.png?collection=hls2-l30&item=HLS.L30.T55HEB.2024186T235545.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 1.0,
+    "sha256": "e5cdc8cd15ff4a6e8c76f78480b552c45826fe7d3e7528baa733a1467642f109",
+    "split": "test"
+  },
+  {
+    "site": "wagga-wagga",
+    "version": "S30",
+    "path": "wagga-wagga-S30.png",
+    "product": "HLS.S30.T55HEB.2024187T001119.v2.0",
+    "platform": "sentinel-2b",
+    "datetime": "2024-07-05T00:16:35.178000Z",
+    "tile": "T55HEB",
+    "bbox": [
+      147.235,
+      -35.23,
+      147.485,
+      -35.01
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/147.2350,-35.2300,147.4850,-35.0100/768x768.png?collection=hls2-s30&item=HLS.S30.T55HEB.2024187T001119.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 0.0,
+    "sha256": "d9583bc50146dfca897a7ff5b26629b88becf64ff33e4eb82153130f9d94c381",
+    "split": "test"
+  },
+  {
+    "site": "winnipeg",
+    "version": "L30",
+    "path": "winnipeg-L30.png",
+    "product": "HLS.L30.T14UPA.2024150T172130.v2.0",
+    "platform": "landsat-9",
+    "datetime": "2024-05-29T17:21:30.812122Z",
+    "tile": "T14UPA",
+    "bbox": [
+      -97.265,
+      49.79,
+      -97.015,
+      50.01
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-97.2650,49.7900,-97.0150,50.0100/768x768.png?collection=hls2-l30&item=HLS.L30.T14UPA.2024150T172130.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 10.0,
+    "sha256": "e3030f2f63ad7eb2807a821cfda637edf730cd3f0652825102f1ba6ca21516eb",
+    "split": "test"
+  },
+  {
+    "site": "winnipeg",
+    "version": "S30",
+    "path": "winnipeg-S30.png",
+    "product": "HLS.S30.T14UPA.2024150T172901.v2.0",
+    "platform": "sentinel-2a",
+    "datetime": "2024-05-29T17:40:00.411180Z",
+    "tile": "T14UPA",
+    "bbox": [
+      -97.265,
+      49.79,
+      -97.015,
+      50.01
+    ],
+    "pixels": 768,
+    "rgb_url": "https://planetarycomputer.microsoft.com/api/data/v1/item/bbox/-97.2650,49.7900,-97.0150,50.0100/768x768.png?collection=hls2-s30&item=HLS.S30.T14UPA.2024150T172901.v2.0&assets=B04&assets=B03&assets=B02&dst_crs=EPSG%3A3857&coord_crs=EPSG%3A4326&return_mask=true&color_formula=gamma+RGB+2.7%2C+saturation+1.5%2C+sigmoidal+RGB+15+0.55",
+    "cloud_cover_percent": 12.0,
+    "sha256": "7f7df6bb3155d5505be9f00c201913f880223ffedda6a063eaa12ade9c073d6b",
+    "split": "test"
+  }
+]

@@ -3,10 +3,9 @@
 !requirements-service.txt
 !core_api.py
 !stateless_core.py
-!archive_replay.py
-!round2.py
-!round2_pipeline.py
-!run.py
-!train_sdae.py
-!watermark.py
 !watermark_core.py
+!archive_replay.py
+!content_keypoints.py
+!image_features.py
+!sscd.py
+!watermark.py

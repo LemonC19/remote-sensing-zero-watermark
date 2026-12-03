@@ -10,8 +10,7 @@ import cv2
 import numpy as np
 
 from archive_replay import decode
-from round2 import dct_hash, gallery_tiles, registered_regions
-from round2_pipeline import MAX_FEATURES
+from image_features import MAX_FEATURES, dct_hash, gallery_tiles, registered_regions
 from watermark import IDENTITY, locate_query, principal_component, region_patches, sift
 
 PROFILE_SETTINGS = {

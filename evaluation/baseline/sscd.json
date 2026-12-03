@@ -1,0 +1,90 @@
+{
+  "method": "single-image SSCD outputs, global query against reference tiles",
+  "model_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+  "device": "mps",
+  "threshold": 0.9897720813751221,
+  "calibration_sites": 12,
+  "test_sites": 24,
+  "results": {
+    "all": {
+      "n": 432,
+      "recall_at_1": 312,
+      "recall_at_5": 388,
+      "closed_correct": 94,
+      "closed_wrong": 0,
+      "open_false_accept": 3
+    },
+    "reencode_png": {
+      "n": 48,
+      "recall_at_1": 48,
+      "recall_at_5": 48,
+      "closed_correct": 48,
+      "closed_wrong": 0,
+      "open_false_accept": 2
+    },
+    "native_crop_jpeg71": {
+      "n": 48,
+      "recall_at_1": 38,
+      "recall_at_5": 46,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    },
+    "odd_half_jpeg77": {
+      "n": 48,
+      "recall_at_1": 16,
+      "recall_at_5": 34,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    },
+    "whole_area_063": {
+      "n": 48,
+      "recall_at_1": 48,
+      "recall_at_5": 48,
+      "closed_correct": 46,
+      "closed_wrong": 0,
+      "open_false_accept": 1
+    },
+    "whole_cubic_074_jpeg86": {
+      "n": 48,
+      "recall_at_1": 46,
+      "recall_at_5": 48,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    },
+    "native_crop_turn90_jpeg73": {
+      "n": 48,
+      "recall_at_1": 24,
+      "recall_at_5": 43,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    },
+    "whole_rotate_17": {
+      "n": 48,
+      "recall_at_1": 45,
+      "recall_at_5": 48,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    },
+    "whole_rotate_minus23_jpeg83": {
+      "n": 48,
+      "recall_at_1": 41,
+      "recall_at_5": 48,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    },
+    "severe_crop_scale_rotate_jpeg": {
+      "n": 48,
+      "recall_at_1": 6,
+      "recall_at_5": 25,
+      "closed_correct": 0,
+      "closed_wrong": 0,
+      "open_false_accept": 0
+    }
+  }
+}

@@ -8,7 +8,7 @@ from fastapi.testclient import TestClient
 import numpy as np
 
 from core_api import app
-from derivation_receipts import render
+from image_transforms import render
 from watermark_core import Policy, payload, prepare_registration
 
 

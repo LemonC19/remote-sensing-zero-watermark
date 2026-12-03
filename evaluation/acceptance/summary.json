@@ -1,0 +1,88 @@
+{
+  "algorithm": "image-features-v2",
+  "matching": "mutual RootSIFT with geometric and color evidence",
+  "sites": 45,
+  "threshold": 475.74614800910723,
+  "results": {
+    "all": {
+      "n": 810,
+      "top1": 717,
+      "top5": 739,
+      "correct_above_threshold": 147,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 2
+    },
+    "reencode_png": {
+      "n": 90,
+      "top1": 90,
+      "top5": 90,
+      "correct_above_threshold": 90,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 2
+    },
+    "native_crop_jpeg71": {
+      "n": 90,
+      "top1": 85,
+      "top5": 89,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "odd_half_jpeg77": {
+      "n": 90,
+      "top1": 61,
+      "top5": 69,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "whole_area_063": {
+      "n": 90,
+      "top1": 90,
+      "top5": 90,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "whole_cubic_074_jpeg86": {
+      "n": 90,
+      "top1": 90,
+      "top5": 90,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "native_crop_turn90_jpeg73": {
+      "n": 90,
+      "top1": 88,
+      "top5": 90,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "whole_rotate_17": {
+      "n": 90,
+      "top1": 90,
+      "top5": 90,
+      "correct_above_threshold": 57,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "whole_rotate_minus23_jpeg83": {
+      "n": 90,
+      "top1": 90,
+      "top5": 90,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    },
+    "severe_crop_scale_rotate_jpeg": {
+      "n": 90,
+      "top1": 33,
+      "top5": 41,
+      "correct_above_threshold": 0,
+      "wrong_above_threshold": 0,
+      "open_false_accept": 0
+    }
+  }
+}

@@ -13,6 +13,8 @@ import numpy as np
 import torch
 from PIL import Image
 
+from image_features import dct_hash, gallery_tiles, registered_regions
+from sscd import SSCD
 from run import write_csv
 from train_sdae import load_encoder
 from watermark import IDENTITY, load_image, local_regions, principal_component, region_patches, sha256, sift
@@ -132,11 +134,6 @@ def oracle_region(box):
                         np.floor(0.39 * min(width, height)), -90]])
 
 
-def dct_hash(image):
-    gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY) if image.ndim == 3 else image
-    reduced = cv2.resize(gray, (32, 32), interpolation=cv2.INTER_AREA)
-    low_frequency = cv2.dct(reduced.astype(np.float32))[:8, :8].ravel()[1:]
-    return low_frequency > np.median(low_frequency)
 
 
 class Descriptors:
@@ -177,15 +174,6 @@ def add_scores(rows, pair, case, trial, mode, methods, reference, query, availab
                          usable=len(available), registered=count))
 
 
-def registered_regions(gray, layout, min_scale):
-    if layout == "lsfr":
-        points, _ = sift(gray)
-        return local_regions(gray, points, count=12, radius_factor=2, min_scale=min_scale)
-    height, width = gray.shape
-    radius = round(0.11 * min(height, width))
-    xs = np.linspace(radius, width - 1 - radius, 5)
-    ys = np.linspace(radius, height - 1 - radius, 5)
-    return np.float32([[x, y, 0, radius, -90] for y in ys for x in xs])
 
 
 def verify_aligned(pairs, describe, output, min_scale, layout):
@@ -275,37 +263,8 @@ def summarize_aligned(rows):
     return summary
 
 
-def gallery_tiles(image):
-    height, width = image.shape[:2]
-    yield image
-    for fraction in (0.5, 0.70710678):
-        side = round(min(height, width) * fraction)
-        for y in np.linspace(0, height - side, 3).round().astype(int):
-            for x in np.linspace(0, width - side, 3).round().astype(int):
-                yield image[y:y + side, x:x + side]
 
 
-class SSCD:
-    def __init__(self, model, device, batch_size):
-        self.model = torch.jit.load(str(model), map_location=device).eval()
-        self.device = device
-        self.batch_size = batch_size
-        self.mean = torch.tensor([0.485, 0.456, 0.406], device=device)[None, :, None, None]
-        self.std = torch.tensor([0.229, 0.224, 0.225], device=device)[None, :, None, None]
-
-    @torch.inference_mode()
-    def __call__(self, images):
-        inputs = []
-        for image in images:
-            rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-            inputs.append(np.asarray(Image.fromarray(rgb).resize((320, 320), Image.Resampling.BILINEAR)))
-        result = []
-        for offset in range(0, len(inputs), self.batch_size):
-            batch = torch.as_tensor(np.stack(inputs[offset:offset + self.batch_size]), device=self.device)
-            batch = batch.permute(0, 3, 1, 2).float().div_(255)
-            embedding = self.model((batch - self.mean) / self.std).float()
-            result.append(torch.nn.functional.normalize(embedding, dim=1).cpu().numpy())
-        return np.concatenate(result)
 
 
 def retrieve(pairs, feature):
