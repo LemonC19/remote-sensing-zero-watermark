@@ -1,13 +1,12 @@
 # 接口说明
 
-服务版本为 `1.2.0`，图像特征算法标识为 `image-features-v2`。提供特征提取和特征比较两个 HTTP 接口。原图和待查图使用同一个提取接口，成果身份、存储及候选检索由业务系统管理。
+服务版本为 `1.1.0`，图像特征算法标识为 `image-features-v2`。业务系统通过同一个接口提取原图和待查图的特征，成果身份、存储及检索由业务系统管理。
 
 ## HTTP 接口
 
 | 方法与路径 | 用途 |
 | --- | --- |
 | `POST /v1/extract` | 输入一张图片，返回图像特征 |
-| `POST /v1/compare` | 输入两份已提取的特征，返回比较分数和证据 |
 | `GET /health` | 检查服务运行状态 |
 | `GET /docs` | 在线接口调试页面 |
 | `GET /openapi.json` | OpenAPI 定义 |
@@ -47,7 +46,7 @@
 
 通常 M 为 25，N 随图像内容变化，最多为 2,048。纯色或缺少纹理的图片可以返回 N=0。各数组按行对应：`points`、`sift_descriptors`、`point_colors` 必须成套保存；`regions` 与 `local_fingerprints` 也必须成套保存。
 
-`image_sha256` 用于文件一致性记录。即使图片视觉内容相同，重新编码或修改元数据也可能改变该值。特征比较接口使用图像特征计算分数，不以文件摘要相等替代特征比较。
+`image_sha256` 用于文件一致性记录。即使图片视觉内容相同，重新编码或修改元数据也可能改变该值。业务侧的图像特征匹配使用 `feature_match.py`，不以文件摘要相等替代特征比较。
 
 ## 健康响应
 
@@ -64,20 +63,19 @@
 
 缺少图片、无效 Base64、图片不可解码、位深或通道数不支持、额外请求字段等输入错误返回 HTTP 422，响应包含 `detail`。`detail` 对于参数校验错误可能是数组，对于图片解码错误可能是字符串，调用方应先根据 HTTP 状态码处理。
 
-## 比较特征：POST /v1/compare
+## 业务侧匹配函数
 
-请求头为 `Content-Type: application/json`。
+`feature_match.py` 在调用方进程中比较两份特征，不访问图片文件或数据库。
 
-| 请求字段 | 必填 | 类型 | 含义 |
-| --- | --- | --- | --- |
-| `reference_features` | 是 | 完整特征对象 | 原图登记时保存的 `features` |
-| `query_features` | 是 | 完整特征对象 | 待查图提取响应中的 `features` |
+```python
+from feature_match import prepare_features, compare_features
 
-这两个字段的对象结构与提取响应中的 `features` 相同，直接传对象，不传整个提取响应外壳、不传 JSON 字符串或 Base64。不需要图片、成果 ID 或版本等业务参数，无可选参数。
+reference = prepare_features(reference_features)
+query = prepare_features(query_features)
+evidence = compare_features(reference, query)
+```
 
-服务在内存中完成比较，只使用这次请求的两份特征，不读取原图、不访问数据库。算法和格式标识必须匹配当前支持的值。局部点、描述子及颜色数组的行数必须一致，每个描述子必须有 128 个非负有限数值。
-
-成功返回 HTTP 200，以下字段直接位于响应顶层：
+`prepare_features` 用于一次准备、多次比较，适合业务侧缓存已加载的候选特征。也可直接把两份 `features` 字典传给 `compare_features`。
 
 | 返回字段 | 含义 |
 | --- | --- |
@@ -88,19 +86,4 @@
 | `color_error` | 几何内点邻域的颜色差异中位数 |
 | `affine` | 候选原图坐标到待查图坐标的 2×3 变换矩阵 |
 
-无有效匹配证据也属于成功完成比较，返回示例如下：
-
-```json
-{
-  "score": 0.0,
-  "inliers": 0,
-  "matches": 0,
-  "descriptor_distance": null,
-  "color_error": null,
-  "affine": null
-}
-```
-
-缺少特征、格式或算法标识不支持、数组形状不一致、描述子长度错误或数值非法等返回 HTTP 422，响应包含 `detail`。
-
-分数不是正确概率，也不直接表示版权归属。业务系统负责组织候选、关联成果 ID，以及结合歧义和自己的规则作匹配判定。服务不提供固定的自动确认阈值。
+无有效匹配证据时 `score` 为 0，其余字段可能为 0 或 `null`。分数不是正确概率，也不直接表示版权归属。业务系统应结合候选排序、歧义和自己的判定规则处理结果。示例不提供固定的自动确认阈值。

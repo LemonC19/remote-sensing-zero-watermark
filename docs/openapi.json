@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Stateless zero-watermark core",
-    "version": "1.2.0"
+    "version": "1.1.0"
   },
   "paths": {
     "/health": {
@@ -58,164 +58,10 @@
           }
         }
       }
-    },
-    "/v1/compare": {
-      "post": {
-        "summary": "Compare",
-        "operationId": "compare_v1_compare_post",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/CompareRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "Successful Response",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/CompareResponse"
-                }
-              }
-            }
-          },
-          "422": {
-            "description": "Validation Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/HTTPValidationError"
-                }
-              }
-            }
-          }
-        }
-      }
     }
   },
   "components": {
     "schemas": {
-      "CompareRequest": {
-        "properties": {
-          "reference_features": {
-            "$ref": "#/components/schemas/ImageFeatureRecord"
-          },
-          "query_features": {
-            "$ref": "#/components/schemas/ImageFeatureRecord"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "reference_features",
-          "query_features"
-        ],
-        "title": "CompareRequest"
-      },
-      "CompareResponse": {
-        "properties": {
-          "score": {
-            "type": "number",
-            "minimum": 0.0,
-            "title": "Score"
-          },
-          "inliers": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Inliers"
-          },
-          "matches": {
-            "type": "integer",
-            "minimum": 0.0,
-            "title": "Matches"
-          },
-          "descriptor_distance": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Descriptor Distance"
-          },
-          "color_error": {
-            "anyOf": [
-              {
-                "type": "number"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Color Error"
-          },
-          "affine": {
-            "anyOf": [
-              {
-                "prefixItems": [
-                  {
-                    "prefixItems": [
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      }
-                    ],
-                    "type": "array",
-                    "maxItems": 3,
-                    "minItems": 3
-                  },
-                  {
-                    "prefixItems": [
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      },
-                      {
-                        "type": "number"
-                      }
-                    ],
-                    "type": "array",
-                    "maxItems": 3,
-                    "minItems": 3
-                  }
-                ],
-                "type": "array",
-                "maxItems": 2,
-                "minItems": 2
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Affine"
-          }
-        },
-        "additionalProperties": false,
-        "type": "object",
-        "required": [
-          "score",
-          "inliers",
-          "matches",
-          "descriptor_distance",
-          "color_error",
-          "affine"
-        ],
-        "title": "CompareResponse"
-      },
       "ExtractRequest": {
         "properties": {
           "image_base64": {

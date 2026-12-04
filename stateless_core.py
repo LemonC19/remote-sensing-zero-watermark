@@ -1,11 +1,11 @@
-"""Typed HTTP contracts and single-image feature extraction with caller-owned output."""
+"""Content-only image feature extraction with caller-owned output."""
 from __future__ import annotations
 
 import base64
 import hashlib
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field
 
 from content_keypoints import describe
 from image_features import decode_image, dct_hash, grid_fingerprints
@@ -38,31 +38,9 @@ class ImageFeatureRecord(Contract):
     point_colors: list[tuple[Finite, Finite, Finite]]
     retrieval_vectors: list[list[Finite]]
 
-    @model_validator(mode="after")
-    def validate_local_arrays(self):
-        if not len(self.points) == len(self.sift_descriptors) == len(self.point_colors):
-            raise ValueError("Point, descriptor and color arrays must have equal lengths.")
-        if any(len(row) != 128 for row in self.sift_descriptors):
-            raise ValueError("Each SIFT descriptor must contain 128 values.")
-        return self
-
 
 class ExtractResponse(Contract):
     features: ImageFeatureRecord
-
-
-class CompareRequest(Contract):
-    reference_features: ImageFeatureRecord
-    query_features: ImageFeatureRecord
-
-
-class CompareResponse(Contract):
-    score: Finite = Field(ge=0)
-    inliers: int = Field(ge=0)
-    matches: int = Field(ge=0)
-    descriptor_distance: Finite | None
-    color_error: Finite | None
-    affine: tuple[tuple[Finite, Finite, Finite], tuple[Finite, Finite, Finite]] | None
 
 
 def image_bytes(encoded):
