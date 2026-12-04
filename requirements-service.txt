@@ -1,8 +1,0 @@
-numpy==2.4.6
-opencv-python-headless==5.1.0.95
-pillow==13.0.0
-qrcode==8.2
-fastapi==0.165.0
-pydantic==2.14.4
-starlette==1.10.0
-uvicorn==0.55.0

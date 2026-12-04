@@ -4,7 +4,7 @@ from unittest import TestCase
 import cv2
 import numpy as np
 
-from image_transforms import render
+from tests.helpers import render
 from feature_match import compare_features, prepare_features
 from stateless_core import ExtractRequest, extract_features
 

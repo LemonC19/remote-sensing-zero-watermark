@@ -8,8 +8,7 @@ from fastapi.testclient import TestClient
 import numpy as np
 
 from core_api import app
-from image_transforms import render
-from watermark_core import Policy, payload, prepare_registration
+from tests.helpers import render
 
 
 def encoded(image, **operations):
@@ -42,13 +41,6 @@ class StatelessCoreTests(TestCase):
             with TestClient(app) as restarted:
                 self.assertEqual(first, self.extract(restarted))
 
-    def test_legacy_registration_preserves_identity_bound_watermark(self):
-        with TestClient(app) as client:
-            result = self.extract(client)
-        policy = Policy.from_profile("oversample_retry", 59/63, "none")
-        legacy = prepare_registration(self.image, ("sample", "v1"), result["image_sha256"], policy)
-        np.testing.assert_array_equal(legacy.watermarks,
-                                      np.asarray(result["local_fingerprints"]) ^ payload(legacy.key))
 
     def test_cropped_query_uses_the_same_single_image_endpoint(self):
         with TestClient(app) as client:
@@ -61,7 +53,18 @@ class StatelessCoreTests(TestCase):
     def test_invalid_inputs_are_request_errors(self):
         with TestClient(app) as client:
             for request in ({}, {"image_base64": "not valid base64"},
-                            {"image_base64": base64.b64encode(b"not an image").decode()}):
+                            {"image_base64": base64.b64encode(b"not an image").decode()},
+                            {**self.request, "asset_id": "caller-owned"}):
+                self.assertEqual(client.post("/v1/extract", json=request).status_code, 422)
+
+    def test_grayscale_input_and_unsupported_pixel_formats(self):
+        with TestClient(app) as client:
+            gray = cv2.cvtColor(self.image, cv2.COLOR_BGR2GRAY)
+            result = self.extract(client, {"image_base64": encoded(gray)})
+            self.assertEqual((result["width"], result["height"]), (512, 512))
+            self.assertEqual(result["model_sha256"], "none")
+            for unsupported in (gray.astype(np.uint16), cv2.cvtColor(self.image, cv2.COLOR_BGR2BGRA)):
+                request = {"image_base64": encoded(unsupported)}
                 self.assertEqual(client.post("/v1/extract", json=request).status_code, 422)
 
     def test_only_image_is_required_in_openapi(self):

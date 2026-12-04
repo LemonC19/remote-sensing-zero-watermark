@@ -1,14 +1,9 @@
 FROM python:3.11-slim
 WORKDIR /app
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
-COPY requirements-service.txt ./
-RUN pip install --no-cache-dir -r requirements-service.txt
-ARG INCLUDE_SSCD=false
-RUN if [ "$INCLUDE_SSCD" = "true" ]; then \
-      pip install --no-cache-dir --index-url https://download.pytorch.org/whl/cpu 'torch==2.15.0'; \
-    fi
-COPY core_api.py stateless_core.py watermark_core.py archive_replay.py content_keypoints.py ./
-COPY image_features.py sscd.py watermark.py ./
+COPY requirements.txt ./
+RUN pip install --no-cache-dir -r requirements.txt
+COPY core_api.py stateless_core.py content_keypoints.py image_features.py ./
 RUN useradd --uid 10001 --create-home core
 USER core
 ARG VCS_REF=unknown

@@ -1,10 +1,54 @@
-"""Image-side feature primitives shared by the service and experiments."""
+"""Image decoding and DCT fingerprints used by the current extraction service."""
 import cv2
 import numpy as np
 
-from watermark import local_regions, sift
+IDENTITY = np.float32([[1, 0, 0], [0, 1, 0]])
 
-MAX_FEATURES = 1000
+
+def decode_image(data):
+    pixels = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+    if pixels is None or pixels.dtype != np.uint8 or (pixels.ndim == 3 and pixels.shape[2] != 3):
+        raise ValueError("Expected an 8-bit grayscale or RGB image.")
+    return cv2.cvtColor(pixels, cv2.COLOR_GRAY2BGR) if pixels.ndim == 2 else pixels
+
+
+def principal_component(image, axis=None):
+    if image.ndim == 2:
+        return image, None
+    vectors = image.reshape(-1, 3)
+    if axis is None:
+        _, axes = cv2.PCACompute(vectors[::max(1, len(vectors) // 50_000)].astype("float32"),
+                                  mean=None, maxComponents=1)
+        axis = axes[0]
+        if axis.sum() < 0:
+            axis = -axis
+        # Use the fixed RGB range of the projection, independent of the crop.
+        axis /= np.abs(axis).sum()
+    axis = np.asarray(axis, dtype=np.float32)
+    offset = -255 * axis.clip(max=0).sum()
+    gray = cv2.transform(image.astype(np.float32), axis.reshape(1, 3)) + offset
+    return gray.round().clip(0, 255).astype(np.uint8), axis
+
+
+def region_patches(gray, regions, side, transform=IDENTITY):
+    patches, indices = [], []
+    grid = np.linspace(-1, 1, side, dtype=np.float32)
+    u, v = np.meshgrid(grid, grid)
+    height, width = gray.shape
+    for index, (x, y, _, radius, angle) in enumerate(regions):
+        # Map the dominant direction in the source image to north in the patch.
+        theta = np.deg2rad(angle + 90)
+        cosine, sine = np.cos(theta), np.sin(theta)
+        map_x = x + radius * (cosine * u - sine * v)
+        map_y = y + radius * (sine * u + cosine * v)
+        query_x = transform[0, 0] * map_x + transform[0, 1] * map_y + transform[0, 2]
+        query_y = transform[1, 0] * map_x + transform[1, 1] * map_y + transform[1, 2]
+        if query_x.min() < 0 or query_x.max() > width - 1 or query_y.min() < 0 or query_y.max() > height - 1:
+            continue
+        patch = cv2.remap(gray, query_x.astype(np.float32), query_y.astype(np.float32), cv2.INTER_LINEAR)
+        patches.append(patch)
+        indices.append(index)
+    return np.array(patches, dtype=np.uint8), np.array(indices, dtype=int)
 
 
 def dct_hash(image):
@@ -14,22 +58,14 @@ def dct_hash(image):
     return low_frequency > np.median(low_frequency)
 
 
-def registered_regions(gray, layout, min_scale):
-    if layout == "lsfr":
-        points, _ = sift(gray)
-        return local_regions(gray, points, count=12, radius_factor=2, min_scale=min_scale)
+def grid_fingerprints(image, side=128):
+    gray, projection = principal_component(image)
     height, width = gray.shape
     radius = round(0.11 * min(height, width))
     xs = np.linspace(radius, width - 1 - radius, 5)
     ys = np.linspace(radius, height - 1 - radius, 5)
-    return np.float32([[x, y, 0, radius, -90] for y in ys for x in xs])
-
-
-def gallery_tiles(image):
-    height, width = image.shape[:2]
-    yield image
-    for fraction in (0.5, 0.70710678):
-        side = round(min(height, width) * fraction)
-        for y in np.linspace(0, height - side, 3).round().astype(int):
-            for x in np.linspace(0, width - side, 3).round().astype(int):
-                yield image[y:y + side, x:x + side]
+    regions = np.float32([[x, y, 0, radius, -90] for y in ys for x in xs])
+    patches, visible = region_patches(gray, regions, side)
+    if not len(visible):
+        raise ValueError("No usable grid windows in the image.")
+    return projection, regions[visible], np.stack([dct_hash(patch) for patch in patches])

@@ -7,10 +7,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-from archive_replay import decode
 from content_keypoints import describe
-from image_features import dct_hash
-from watermark_core import prepare_image_features
+from image_features import decode_image, dct_hash, grid_fingerprints
 
 Finite = Annotated[float, Field(allow_inf_nan=False)]
 
@@ -50,17 +48,17 @@ def image_bytes(encoded):
         data = base64.b64decode(encoded, validate=True)
     except (ValueError, TypeError) as exc:
         raise ValueError("Provide valid Base64 of an image file.") from exc
-    return data, decode(data)
+    return data, decode_image(data)
 
 
-def extract_features(request, encoder=None, model_sha256="none"):
+def extract_features(request):
     data, image = image_bytes(request.image_base64)
-    features = prepare_image_features(image, side=128, encoder=encoder)
+    projection, regions, fingerprints = grid_fingerprints(image, side=128)
     points, descriptors, colors = describe(image)
     return ExtractResponse(features=ImageFeatureRecord(
-        model_sha256=model_sha256, image_sha256=hashlib.sha256(data).hexdigest(),
+        model_sha256="none", image_sha256=hashlib.sha256(data).hexdigest(),
         width=image.shape[1], height=image.shape[0],
-        global_fingerprint=dct_hash(image).tolist(), projection=features.projection.tolist(),
-        regions=features.regions.tolist(), local_fingerprints=features.fingerprints.tolist(),
+        global_fingerprint=dct_hash(image).tolist(), projection=projection.tolist(),
+        regions=regions.tolist(), local_fingerprints=fingerprints.tolist(),
         points=points.tolist(), sift_descriptors=descriptors.tolist(), point_colors=colors.tolist(),
-        retrieval_vectors=features.sscd_vectors.tolist()))
+        retrieval_vectors=[]))

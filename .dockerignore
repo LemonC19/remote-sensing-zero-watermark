@@ -1,11 +1,7 @@
 *
 !Dockerfile
-!requirements-service.txt
+!requirements.txt
 !core_api.py
 !stateless_core.py
-!watermark_core.py
-!archive_replay.py
 !content_keypoints.py
 !image_features.py
-!sscd.py
-!watermark.py

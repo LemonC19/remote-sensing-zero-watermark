@@ -1,7 +1,6 @@
-numpy>=1.26,<3
-cryptography>=44,<51
-opencv-python-headless>=4.12,<6
-pillow>=10,<14
-qrcode==8.2
-scipy>=1.11,<2
-torch>=2.8,<3
+numpy==2.4.6
+opencv-python-headless==5.1.0.95
+fastapi==0.165.0
+pydantic==2.14.4
+starlette==1.10.0
+uvicorn==0.55.0
