@@ -1,0 +1,12 @@
+{
+  "csv_counts_match_summary": true,
+  "frozen_rules_unchanged_after_test": true,
+  "baseline_all_cases_reproduced": true,
+  "queries": 810,
+  "sites": 45,
+  "originals": 90,
+  "postprocessed_queries": 720,
+  "production_code_modified": false,
+  "training_performed": false,
+  "script_sha256": "3a01664b58cb7d3b205e07aca1702f73204bd41eba5b67c7453551fec7ef6be2"
+}

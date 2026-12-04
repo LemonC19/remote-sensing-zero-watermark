@@ -1,6 +1,17 @@
 # 遥感影像零水印特征提取服务
 
-当前交付入口为 [1.1.0 单图特征提取接口](CORE_API.md)。上传一张图片，获取内容指纹、增强多尺度局部特征及可选检索向量。业务系统负责关联成果信息、持久化和检索，`feature_match.py` 与 `client_example.py` 提供业务侧匹配示例。
+当前交付入口为 [1.1.0 单图特征提取接口](CORE_API.md)，Git 分支为 `stateless-core`。默认采用 DCT 和增强多尺度 SIFT，SSCD 默认关闭。上传一张图片，获取内容指纹和局部特征；业务系统负责关联成果信息、持久化和检索，`feature_match.py` 与 `client_example.py` 提供业务侧匹配示例。
+
+初版验收范围为未经后处理图片的特征提取与系统集成。裁剪、缩放、旋转、压缩等后处理暂不纳入本版鲁棒性验收。接口必填项只有图片，服务不提供数据库。匹配示例输出候选排序和证据，自动确认来源的阈值仍需在业务数据上验收。
+
+| 文件 | 用途 |
+| --- | --- |
+| `core_api.py`、`stateless_core.py` | 单图 HTTP 接口与特征输出 |
+| `content_keypoints.py`、`image_features.py` | 局部特征与 DCT 指纹 |
+| `feature_match.py`、`client_example.py` | 业务侧特征比较与调用示例 |
+| `Dockerfile`、`requirements-service.txt` | 默认 CPU 服务构建与依赖 |
+| [CORE_API.md](CORE_API.md) | 输入、输出及系统对接说明 |
+| [ACCEPTANCE.md](ACCEPTANCE.md) | 工程验证、精度、性能及实验记录 |
 
 ```bash
 docker build -t zero-watermark-core:1.1.0 .
@@ -9,7 +20,7 @@ docker run --rm -p 8000:8000 zero-watermark-core:1.1.0
 
 默认配置仅需 CPU，业务调用只必填 `image_base64`。完整字段、架构说明、客户端示例和可选模型配置见接口文档。
 
-[1.1.0 验收记录](ACCEPTANCE.md)包含 45 个新 HLS 地点的 810 条查询、逐加工召回率和两个架构的容器实测。当前首位检索为 717/810，强混合加工仍是待改进项。
+[1.1.0 验收记录](ACCEPTANCE.md)包含 45 个 HLS 地点、90 幅原图生成的 810 条查询及双架构容器实测。PNG 重编码场景为 90/90 首位命中，全 9 种处理合计为 717/810；这两项都属于候选排序指标。SSCD 联合实验将整体首位命中提高到 728/810，但同环境样例提取耗时从约 0.093 秒增至 2.99 秒，因此初版保留局部特征默认方案。 [联合实验留档](evaluation/research/sscd-fusion/summary.json)
 
 ## 历史 v1.0 原型
 

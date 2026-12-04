@@ -1,0 +1,90 @@
+{
+  "configs": [
+    {
+      "name": "local",
+      "kind": "local"
+    },
+    {
+      "name": "sscd",
+      "kind": "sscd"
+    },
+    {
+      "name": "weighted_0.05",
+      "kind": "weighted",
+      "weight": 0.05
+    },
+    {
+      "name": "weighted_0.1",
+      "kind": "weighted",
+      "weight": 0.1
+    },
+    {
+      "name": "weighted_0.2",
+      "kind": "weighted",
+      "weight": 0.2
+    },
+    {
+      "name": "weighted_0.35",
+      "kind": "weighted",
+      "weight": 0.35
+    },
+    {
+      "name": "weighted_0.5",
+      "kind": "weighted",
+      "weight": 0.5
+    },
+    {
+      "name": "weighted_0.65",
+      "kind": "weighted",
+      "weight": 0.65
+    },
+    {
+      "name": "weighted_0.8",
+      "kind": "weighted",
+      "weight": 0.8
+    },
+    {
+      "name": "weighted_0.9",
+      "kind": "weighted",
+      "weight": 0.9
+    },
+    {
+      "name": "weighted_0.95",
+      "kind": "weighted",
+      "weight": 0.95
+    },
+    {
+      "name": "product_0.25",
+      "kind": "product",
+      "weight": 0.25
+    },
+    {
+      "name": "product_0.5",
+      "kind": "product",
+      "weight": 0.5
+    },
+    {
+      "name": "product_1",
+      "kind": "product",
+      "weight": 1.0
+    },
+    {
+      "name": "product_2",
+      "kind": "product",
+      "weight": 2.0
+    },
+    {
+      "name": "product_4",
+      "kind": "product",
+      "weight": 4.0
+    }
+  ],
+  "model_sha256": "9f26bd4c848cc19b73d2ae92eea6e04886f61a7b764ceb7a13aeee62e6a6db56",
+  "device": "mps",
+  "selection": "calibration only: top1, then correct_accept at zero calibration false accepts; earlier config breaks ties",
+  "secondary_selection": "calibration only: correct_accept, then top1; earlier config breaks ties",
+  "negatives": "remove only true source, retain same-site other sensor and all other references",
+  "model_training": false,
+  "source_revision": "65db2d434196e9f8bc82cbf08e0baeb9281406f4",
+  "scope": "global SSCD query against max of 19 single-image reference descriptors; fixed score-fusion grid"
+}

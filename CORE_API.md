@@ -4,6 +4,8 @@
 
 当前服务版本为 1.1.0，特征算法标识为 `image-features-v2`。默认使用 OpenCV 的对比度归一化、多尺度 SIFT 和 DCT。默认容器在 CPU 上运行，持久化由调用方实现。业务计算入口为 `POST /v1/extract`，另提供 `/health`、`/docs` 和 `/openapi.json`。
 
+初版以未经后处理图片的特征提取与系统集成为验收范围。裁剪、缩放、旋转和压缩鲁棒性另行研究。默认不启用 SSCD，业务侧匹配示例使用局部特征；联合方案仅保留实验记录。
+
 ## 输入
 
 请求使用 `Content-Type: application/json`。
@@ -36,6 +38,8 @@ HTTP 200 的响应格式为 `{"features": {...}}`。以下字段位于 `features
 | `retrieval_vectors` | 数组 | 默认空数组。启用 SSCD 时为 19×512 的归一化检索向量 |
 
 N 随图像内容变化，最多 2,048 个。纯色等内容可能返回 N=0。特征提取成功表示完成计算，来源匹配与歧义处理由业务流程产生。
+
+`image_sha256` 仅描述原始文件字节的一致性；元数据或编码改变可能使其变化。`feature_match.py` 的图像特征评分不使用该摘要，摘要一致性校验不计作零水印特征识别的准确率。
 
 `points`、`sift_descriptors` 和 `point_colors` 按行对应，应成套保存。它们与 `regions` 的网格窗口采用独立的采样位置。算法版本不同的特征应分别维护。SSCD 检索索引还应区分 `model_sha256`。
 
@@ -87,7 +91,11 @@ docker run --rm -p 8000:8000 zero-watermark-core:1.1.0-amd64
 
 ARM 服务器使用 `arm64` 对应镜像。检查服务可访问 `http://localhost:8000/health`。接口试调用页面位于 `/docs`，机器可读字段定义位于 `/openapi.json`。服务的健康响应包含算法版本、是否启用 SSCD 和模型摘要。
 
-## 可选 SSCD 向量
+默认部署应返回 `retrieval_enabled: false`、`model_sha256: "none"`。启动默认服务时不配置 `SSCD_MODEL_PATH`，无需下载模型。两幅 HLS 样图在同一 macOS CPU 环境的预热测量中，默认特征提取及 JSON 序列化中位耗时约 0.093 秒/张；目标服务器的时延和并发能力应单独测量。 [性能明细](evaluation/research/sscd-fusion/latency-comparison.json)
+
+## 研究用途：可选 SSCD 向量
+
+该配置只增加检索向量输出，现有业务侧示例仍按局部特征评分。SSCD 联合评分实验不属于初版默认交付路径。同环境样例加入 19 个图块的 SSCD 提取后约为 2.99 秒/张，相关结果见验收记录。
 
 需要全局及瓦片向量索引时，可在构建阶段启用 SSCD，并在启动时提供模型。
 
