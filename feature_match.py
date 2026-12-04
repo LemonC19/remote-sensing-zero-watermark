@@ -1,4 +1,4 @@
-"""Example feature matching for integration in a caller's business system."""
+"""Stateless feature comparison used by the HTTP service."""
 import cv2
 import numpy as np
 from dataclasses import dataclass

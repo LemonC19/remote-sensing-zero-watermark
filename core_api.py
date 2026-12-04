@@ -5,7 +5,8 @@ from threading import Lock
 import cv2
 from fastapi import FastAPI, HTTPException
 
-from stateless_core import ExtractRequest, ExtractResponse, extract_features
+from feature_match import compare_features
+from stateless_core import CompareRequest, CompareResponse, ExtractRequest, ExtractResponse, extract_features
 
 
 @asynccontextmanager
@@ -15,7 +16,7 @@ async def lifespan(app):
     yield
 
 
-app = FastAPI(title="Stateless zero-watermark core", version="1.1.0", lifespan=lifespan)
+app = FastAPI(title="Stateless zero-watermark core", version="1.2.0", lifespan=lifespan)
 
 
 @app.get("/health")
@@ -29,5 +30,15 @@ def extract(request: ExtractRequest):
     try:
         with app.state.inference_lock:
             return extract_features(request)
+    except (ValueError, cv2.error) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+
+
+@app.post("/v1/compare", response_model=CompareResponse)
+def compare(request: CompareRequest):
+    try:
+        with app.state.inference_lock:
+            return compare_features(request.reference_features.model_dump(mode="json"),
+                                    request.query_features.model_dump(mode="json"))
     except (ValueError, cv2.error) as exc:
         raise HTTPException(status_code=422, detail=str(exc)) from exc
