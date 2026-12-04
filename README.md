@@ -97,30 +97,13 @@ stored_record = {
 
 待查图的特征可以仅在本次查询中使用，是否保存由业务系统决定。后续特征比较不需要再次读取候选原图。
 
-## 业务侧如何比较特征
+## 业务侧负责召回和比较
 
-`feature_match.py` 提供两个纯函数，业务系统可以直接集成：
+数据库结构、候选索引、特征比较策略、匹配阈值及结果展示由业务系统设计和实现。服务只提供单图特征提取，不提供候选召回或特征比较的 HTTP 接口，也不管理成果记录或返回成果 ID。
 
-```python
-from feature_match import prepare_features, compare_features
+仓库中的 `feature_match.py` 和 `examples.match` 是可选的比较参考，用于说明保存的特征如何使用。业务系统可以使用自己的技术栈和比较方案，不要求集成这些 Python 代码或安装算法依赖。参考函数及返回字段见 [接口说明](docs/API.md)。
 
-reference = prepare_features(stored_record["features"])
-query = prepare_features(query_response["features"])
-result = compare_features(reference, query)
-```
-
-`result` 包含 `score` 及几何匹配证据。对候选成果分别比较后，可按 `score` 从高到低排序，并根据对应的成果 ID 返回业务结果。特征比较是相似度计算，应使用该匹配逻辑，不能通过整份 JSON 或文件摘要相等代替。
-
-比较示例只读取已经保存的特征文件，在调用方执行：
-
-```bash
-python3 -m examples.match --query query.features.json \
-  --references original.features.json other.features.json
-```
-
-提取示例只需 Python 标准库；比较示例需要 NumPy 和 OpenCV，可安装本仓库的 `requirements.txt`。分数用于候选排序，业务系统负责候选检索、匹配判定及结果展示。服务不管理成果记录或数据库，也不直接返回成果 ID。
-
-本版对接范围为未经后处理图片的特征提取与匹配。图片格式、算法标识及特征格式应在业务侧保留，以便正确使用保存的记录。
+本版服务交付范围为未经后处理图片的单图特征提取。业务侧应保留完整特征对象中的格式和算法标识。
 
 ## 本机运行与开发
 
@@ -146,11 +129,11 @@ core_api.py            HTTP 服务入口
 stateless_core.py      请求、响应及单图特征提取
 content_keypoints.py   多尺度局部特征
 image_features.py      图片解码及 DCT 指纹
-feature_match.py       业务侧特征匹配函数
+feature_match.py       可选的特征比较参考
 Dockerfile             容器构建
 requirements.txt       服务运行依赖
 requirements-dev.txt   开发检查依赖
-examples/              提取与特征比较示例
+examples/              提取调用及可选比较参考
 docs/                  接口字段及 OpenAPI 定义
 tests/                 当前服务及匹配函数的检查
 ```
