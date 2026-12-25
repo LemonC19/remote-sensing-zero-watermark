@@ -5,3 +5,5 @@
 !stateless_core.py
 !content_keypoints.py
 !image_features.py
+!feature_match.py
+!batch_extract.py

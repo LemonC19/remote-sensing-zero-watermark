@@ -1,6 +1,6 @@
 # 遥感影像零水印特征服务
 
-上传一张图片，返回用于成果追溯的图像特征。服务使用 DCT 和多尺度 SIFT，在 CPU 上运行，无需训练或下载模型。
+上传单图或 ZIP 提取零水印，调用比对接口即可对一组候选分别打分。服务使用 DCT 和多尺度 SIFT，在 CPU 上运行，无需训练或下载模型。
 
 登记原图和查询待查图使用同一个提取接口。业务系统将原图特征与成果记录关联保存，查询时提取待查图特征，再与已保存的特征比较。
 
@@ -17,16 +17,16 @@ cd remote-sensing-zero-watermark
 在仓库根目录构建并启动服务：
 
 ```bash
-docker build -t zero-watermark-core:1.1.0 .
+docker build -t zero-watermark-core:1.3.0 .
 docker run -d --name zero-watermark-core \
   --restart unless-stopped -p 8000:8000 \
-  zero-watermark-core:1.1.0
+  zero-watermark-core:1.3.0
 ```
 
 镜像包含运行所需的依赖，不需要挂载数据目录或配置数据库。部署机器只需支持 Docker；镜像按构建机器的架构生成，跨架构部署时指定目标平台，例如：
 
 ```bash
-docker build --platform linux/amd64 -t zero-watermark-core:1.1.0 .
+docker build --platform linux/amd64 -t zero-watermark-core:1.3.0 .
 ```
 
 检查服务：
@@ -51,7 +51,7 @@ curl http://localhost:8000/health
 | --- | --- | --- |
 | `image_base64` | 是 | 图片文件字节的标准 Base64，不包含 `data:image/...` 前缀 |
 
-没有其他请求参数。支持 8 位灰度或 RGB 的 PNG、JPEG 图片。成功时返回 HTTP 200，响应中的 `features` 是完整特征对象。缺少参数、Base64 错误或图片不支持时返回 HTTP 422。
+没有其他请求参数。支持 8 位灰度或 RGB 的 PNG、JPEG、BMP、WebP、TIFF，另支持无符号 16 位灰度或 RGB TIFF。成功时返回 HTTP 200，响应中的 `features` 是完整特征对象。缺少参数、Base64 错误或图片不支持时返回 HTTP 422。
 
 仓库提供只依赖 Python 标准库的调用示例。在仓库根目录执行：
 
@@ -70,6 +70,16 @@ python3 -m examples.extract /absolute/path/query.png \
 ```
 
 完整输出字段、错误格式和匹配返回值见 [接口说明](docs/API.md)。
+
+## 上传 ZIP 批量提取
+
+直接上传 ZIP 文件，表单字段为 `file`。服务按压缩包内顺序处理子目录中的图片，跳过普通非图片文件。
+
+```bash
+curl -fS -F 'file=@images.zip' http://localhost:8000/v1/extract/batch -o batch.json
+```
+
+遍历 `batch.json` 的 `results` 数组。成功项包含 `filename` 和完整的 `features`，失败项包含 `filename` 和 `error`。请逐项检查，HTTP 200 允许部分甚至全部图片解码失败。单包最多 32 张，ZIP 最大 64 MiB。详细限制见[接口说明](docs/API.md)。
 
 ## 业务侧保存什么
 
@@ -97,13 +107,39 @@ stored_record = {
 
 待查图的特征可以仅在本次查询中使用，是否保存由业务系统决定。后续特征比较不需要再次读取候选原图。
 
-## 业务侧负责召回和比较
+## 一份待查水印与多份候选比对
 
-数据库结构、候选索引、特征比较策略、匹配阈值及结果展示由业务系统设计和实现。服务只提供单图特征提取，不提供候选召回或特征比较的 HTTP 接口，也不管理成果记录或返回成果 ID。
+业务系统通过自己的索引选出候选，向 `POST /v1/compare` 提交一份 `query_features` 和 1 至 32 份 `candidates`。两者均使用提取结果中的完整特征对象。服务不访问数据库，无需传入原图或成果 ID。
 
-仓库中的 `feature_match.py` 和 `examples.match` 是可选的比较参考，用于说明保存的特征如何使用。业务系统可以使用自己的技术栈和比较方案，不要求集成这些 Python 代码或安装算法依赖。参考函数及返回字段见 [接口说明](docs/API.md)。
+下面的 JavaScript 示例可以在服务的 `/docs` 页面控制台运行，参数分别为单图提取响应和批量提取响应。
 
-本版服务交付范围为未经后处理图片的单图特征提取。业务侧应保留完整特征对象中的格式和算法标识。
+```javascript
+async function compare(query, batch) {
+  const candidates = batch.results.filter(item => item.features)
+  if (!candidates.length) return []
+  const response = await fetch('/v1/compare', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({
+      query_features: query.features,
+      candidates: candidates.map(item => item.features),
+      method: 'both'
+    })
+  })
+  if (!response.ok) throw new Error(await response.text())
+  const {results} = await response.json()
+  return results.map(row => ({...row, filename: candidates[row.index].filename}))
+}
+```
+
+也可以用 Python 标准库示例提交单图提取保存的 JSON 文件。
+
+```bash
+python3 -m examples.match --query query.features.json \
+  --references original.features.json other.features.json --method both
+```
+
+返回的 `results` 与候选顺序一致，`index` 从 0 开始。默认 `both` 分别返回 `dct_score` 和 `sift_score`，也可指定 `dct` 或 `sift`。同一算法内分数越高表示越相似。两种分数尺度不同，不能直接相加或解释为正确概率。候选召回、阈值、归属判定及展示由业务侧负责。本版面向未经后处理的图片。
 
 ## 本机运行与开发
 
@@ -127,13 +163,14 @@ python3.11 -m venv .venv
 ```text
 core_api.py            HTTP 服务入口
 stateless_core.py      请求、响应及单图特征提取
+batch_extract.py       ZIP 批量提取
 content_keypoints.py   多尺度局部特征
 image_features.py      图片解码及 DCT 指纹
-feature_match.py       可选的特征比较参考
+feature_match.py       DCT 和 SIFT 特征比较
 Dockerfile             容器构建
 requirements.txt       服务运行依赖
 requirements-dev.txt   开发检查依赖
-examples/              提取调用及可选比较参考
+examples/              提取和比对 HTTP 调用示例
 docs/                  接口字段及 OpenAPI 定义
 tests/                 当前服务及匹配函数的检查
 ```

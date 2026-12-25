@@ -71,6 +71,5 @@ class StatelessCoreTests(TestCase):
         schema = app.openapi()
         self.assertEqual(schema["components"]["schemas"]["ExtractRequest"]["required"], ["image_base64"])
         self.assertNotIn("/v1/verify", schema["paths"])
-        self.assertNotIn("/v1/compare", schema["paths"])
-        with TestClient(app) as client:
-            self.assertEqual(client.post("/v1/compare", json={}).status_code, 404)
+        self.assertIn("/v1/compare", schema["paths"])
+        self.assertIn("/v1/extract/batch", schema["paths"])

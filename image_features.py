@@ -5,10 +5,16 @@ import numpy as np
 IDENTITY = np.float32([[1, 0, 0], [0, 1, 0]])
 
 
+TIFF_HEADERS = (b"II*\x00", b"MM\x00*", b"II+\x00", b"MM\x00+")
+
+
 def decode_image(data):
     pixels = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_UNCHANGED)
+    if pixels is not None and pixels.dtype == np.uint16 and data.startswith(TIFF_HEADERS):
+        # Preserve relative band intensities, including 10/12-bit data in a uint16 container.
+        pixels = cv2.normalize(pixels, None, 0, 255, cv2.NORM_MINMAX, dtype=cv2.CV_8U)
     if pixels is None or pixels.dtype != np.uint8 or (pixels.ndim == 3 and pixels.shape[2] != 3):
-        raise ValueError("Expected an 8-bit grayscale or RGB image.")
+        raise ValueError("Expected grayscale or RGB, 8-bit or unsigned 16-bit TIFF.")
     return cv2.cvtColor(pixels, cv2.COLOR_GRAY2BGR) if pixels.ndim == 2 else pixels
 
 

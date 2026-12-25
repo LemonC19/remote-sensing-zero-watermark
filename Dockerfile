@@ -1,9 +1,9 @@
 FROM python:3.11-slim
 WORKDIR /app
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
+ENV OPENCV_IO_MAX_IMAGE_PIXELS=16777216 PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1
 COPY requirements.txt ./
 RUN pip install --no-cache-dir -r requirements.txt
-COPY core_api.py stateless_core.py content_keypoints.py image_features.py ./
+COPY core_api.py stateless_core.py content_keypoints.py image_features.py feature_match.py batch_extract.py ./
 RUN useradd --uid 10001 --create-home core
 USER core
 ARG VCS_REF=unknown

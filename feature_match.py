@@ -1,4 +1,4 @@
-"""Example feature matching for integration in a caller's business system."""
+"""DCT fingerprint similarity and geometric SIFT matching."""
 import cv2
 import numpy as np
 from dataclasses import dataclass
@@ -74,3 +74,33 @@ def compare_features(reference, query):
     score = count * (1 - distance)**3 / (1 + color_error)**2
     return dict(score=score, inliers=count, matches=len(matches),
                 descriptor_distance=distance, color_error=color_error, affine=matrix.tolist())
+
+
+def compare_dct(reference, query):
+    """Compare matching bit positions, including corresponding grid cells."""
+    def similarity(a, b):
+        return float(np.mean(np.equal(a, b)))
+
+    global_score = similarity(reference["global_fingerprint"], query["global_fingerprint"])
+    left, right = reference["local_fingerprints"], query["local_fingerprints"]
+    if len(left) != len(right) or len(left) != 25:
+        # Partial grids do not carry cell indices. Avoid comparing unrelated windows.
+        return global_score, global_score, None
+    local_score = similarity(left, right)
+    return (global_score + local_score) / 2, global_score, local_score
+
+
+def compare_many(query, candidates, method="both"):
+    if method not in ("both", "dct", "sift"):
+        raise ValueError("Unknown comparison method.")
+    prepared = prepare_features(query) if method != "dct" else None
+    results = []
+    for index, candidate in enumerate(candidates):
+        row = {"index": index}
+        if method != "sift":
+            row["dct_score"], row["dct_global"], row["dct_local"] = compare_dct(candidate, query)
+        if prepared is not None:
+            evidence = compare_features(candidate, prepared)
+            row.update(sift_score=evidence["score"], inliers=evidence["inliers"])
+        results.append(row)
+    return results
